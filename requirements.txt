@@ -1,0 +1,26 @@
+# Runtime and reproducible macOS packaging dependencies.
+PyMuPDF==1.28.2
+fonttools==4.68.0
+Pillow==13.0.0
+pywebview==6.2.1
+CairoSVG==2.9.1
+cairocffi==1.7.1
+cssselect2==0.10.1
+defusedxml==0.7.1
+tinycss2==1.5.1
+webencodings==0.6.1
+cffi==2.1.1
+pycparser==3.12
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.9
+altgraph==0.17.5
+bottle==0.13.4
+macholib==1.16.4
+proxy_tools==0.1.0
+pyobjc-core==13.0
+pyobjc-framework-Cocoa==13.0
+pyobjc-framework-Quartz==13.0
+pyobjc-framework-Security==13.0
+pyobjc-framework-UniformTypeIdentifiers==13.0
+pyobjc-framework-WebKit==13.0
+pyobjc-framework-CoreText==13.0

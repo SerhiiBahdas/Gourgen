@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the upstream license file byte for byte.
+public/font-maps/OFL.txt -text -whitespace

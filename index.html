@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Create and edit scientific posters and research figures on your Mac.">
+  <title>Gourgen — Scientific Poster Studio</title>
+  <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/app.mjs"></script>
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="#" aria-label="About Gourgen" data-command="about"><img src="/public/icon.svg" alt=""></a>
+  <nav class="menus" aria-label="Application menu">
+    <details class="menu"><summary>File</summary><div class="menu-pop">
+      <button data-command="new">New poster <kbd>⌘N</kbd></button><button data-command="open">Open PDF, SVG or project <kbd>⌘O</kbd></button><button data-command="place">Place a figure or image <kbd>⌘⇧O</kbd></button>
+      <hr><button data-command="save">Save Gourgen project <kbd>⌘S</kbd></button><button data-command="export">Export… <kbd>⌘⇧E</kbd></button>
+    </div></details>
+    <details class="menu"><summary>Edit</summary><div class="menu-pop">
+      <button data-command="undo">Undo <kbd>⌘Z</kbd></button><button data-command="redo">Redo <kbd>⌘⇧Z</kbd></button><hr>
+      <button data-command="copy">Copy <kbd>⌘C</kbd></button><button data-command="paste">Paste <kbd>⌘V</kbd></button><button data-command="duplicate">Duplicate <kbd>⌘D</kbd></button><button data-command="delete">Delete <kbd>⌫</kbd></button><hr>
+      <button data-command="select-all">Select all <kbd>⌘A</kbd></button><button data-command="invert">Invert selection</button><button data-command="font-replace">Replace a font…</button>
+    </div></details>
+    <details class="menu"><summary>Object</summary><div class="menu-pop">
+      <button data-command="object-text">Add text to shape</button><button data-command="text-on-path">Add text along path</button><hr>
+      <button data-command="panel-labels">Add panel letters…</button><button data-command="panel-grid">Arrange panels…</button><button data-command="replace-figure">Replace placed figure…</button><hr>
+      <button data-command="group">Group <kbd>⌘G</kbd></button><button data-command="ungroup">Ungroup <kbd>⌘⇧G</kbd></button>
+      <button data-command="clip">Clip with top shape</button><button data-command="release-clip">Release clipping mask</button>
+      <hr><button data-command="front">Bring to front <kbd>⌘⇧]</kbd></button><button data-command="back">Send to back <kbd>⌘⇧[</kbd></button>
+      <button data-command="lock">Lock selection</button><button data-command="unlock-all">Unlock all</button><button data-command="show-all">Show all</button><button data-command="crop">Crop selected image…</button>
+    </div></details>
+    <details class="menu"><summary>View</summary><div class="menu-pop">
+      <button data-command="fit">Fit poster <kbd>⌘0</kbd></button><button data-command="fit-selection">Fit selection <kbd>⌘2</kbd></button><button data-command="actual-size">100% <kbd>⌘1</kbd></button><hr>
+      <button data-command="grid">Toggle grid <kbd>G</kbd></button><button data-command="snap">Toggle snapping</button><button data-command="smart-guides" aria-pressed="true">Smart guides</button><button data-command="guides">Edit guides…</button><button data-command="preflight">Check document…</button><hr><button data-command="shortcuts">Keyboard shortcuts</button><button data-command="about">About &amp; license</button>
+    </div></details>
+  </nav>
+  <div class="document-title"><input id="document-title" class="document-name" aria-label="Poster name" title="Click to rename this document" value="Untitled poster" maxlength="120" autocomplete="off" spellcheck="false"><span id="dirty-dot" title="Unsaved changes" hidden>●</span></div>
+  <div class="header-actions"><button class="button quiet" data-command="open">Open</button><button class="button quiet" data-command="save">Save project</button><button class="button primary" data-command="export">Export <span>↗</span></button></div>
+</header>
+<div class="context-bar">
+  <div class="context-left"><span class="beta-tag">0.1 PREVIEW</span><span id="tool-hint">Select an object, or open a poster to get started.</span><div id="arrow-options" class="arrow-options" hidden><label>Shape<select id="draw-arrow-shape" aria-label="Arrow shape"><option value="straight">Straight</option><option value="curve">Curved</option><option value="elbow">Elbow</option></select></label><label>Head<select id="draw-arrow-head" aria-label="Arrowhead style"><option value="triangle">Filled triangle</option><option value="open">Open arrow</option><option value="bar">Bar</option><option value="circle">Circle</option><option value="diamond">Diamond</option></select></label><label>Ends<select id="draw-arrow-ends" aria-label="Arrow ends"><option value="end">End only</option><option value="both">Both ends</option><option value="start">Start only</option><option value="none">No heads</option></select></label></div></div>
+  <div id="view-actions" class="context-actions"><button class="icon-button" data-command="undo" title="Undo (⌘Z)" aria-label="Undo">↶</button><button class="icon-button" data-command="redo" title="Redo (⌘⇧Z)" aria-label="Redo">↷</button><span class="divider"></span><button class="text-button" data-command="preflight">Check document</button></div>
+  <div id="page-resize-actions" class="context-actions" hidden><span id="page-resize-size"></span><button id="page-resize-cancel" class="button" type="button">Cancel</button><button id="page-resize-apply" class="button primary" type="button">Apply artboard</button></div>
+  <button id="join-paths" class="text-button" data-command="join-paths" title="Connect the nearest endpoints of the two selected paths" hidden>Join endpoints</button>
+</div>
+<main class="workspace">
+  <aside class="tool-rail" aria-label="Drawing tools" id="tools"></aside>
+  <aside class="left-panel">
+    <div class="panel-tabs"><button class="active" data-tab="objects" role="tab" aria-selected="true">Objects</button><button data-tab="match" role="tab" aria-selected="false">Select matching</button></div>
+    <section id="objects-panel">
+      <div class="search-wrap"><input id="object-search" type="search" placeholder="Find text or object…" aria-label="Search objects"></div>
+      <div class="object-toolbar"><span id="object-count">0 objects</span><button class="text-button" id="deep-toggle" title="Include individual objects inside user groups">Inside groups</button></div>
+      <div id="object-list" role="list" aria-label="Poster objects"></div>
+      <div class="panel-bottom"><button class="button" data-command="group">Group</button><button class="button" data-command="duplicate">Duplicate</button></div>
+    </section>
+    <section id="match-panel" hidden>
+      <div class="panel-intro"><h2>Select by properties</h2><p>Select elements that match all specified properties.</p></div>
+      <div class="match-shortcuts"><button data-match="fontFamily">Same font</button><button data-match="fontSize">Same size</button><button data-match="strokeWidth">Same line weight</button><button data-match="fill">Same fill</button></div>
+      <form id="match-form" class="form-stack">
+        <label>Object type<select name="type"><option value="">Any object</option><option value="text">Text</option><option value="path">Path</option><option value="line">Line</option><option value="rect">Rectangle</option><option value="ellipse">Ellipse</option><option value="image">Image</option><option value="group">Group</option></select></label>
+        <label>Font family<input name="fontFamily" list="font-list" placeholder="Any font" autocomplete="off"></label>
+        <div class="field-row"><label>Font size · pt<input name="fontSize" type="number" min=".1" step=".1" placeholder="Any"></label><label>Line weight · pt<input name="strokeWidth" type="number" min="0" step=".1" placeholder="Any"></label></div>
+        <div class="field-row"><label>Fill color<input name="fill" placeholder="#hex or none"></label><label>Stroke color<input name="stroke" placeholder="#hex or none"></label></div>
+        <label>Text contains<input name="text" placeholder="Any text"></label>
+        <label>Opacity · %<input name="opacity" type="number" min="0" max="100" placeholder="Any"></label>
+        <button class="button primary full" type="submit">Select matching elements <span>→</span></button><button class="text-button" type="reset">Clear filters</button>
+      </form>
+      <p class="panel-note" id="match-result">Hidden and locked elements are excluded. Font families match across PDF subset names.</p>
+    </section>
+  </aside>
+  <section class="canvas-area" aria-label="Poster workspace">
+    <div class="canvas-topline"><span><span class="page-dot"></span> <span id="page-label">POSTER 01</span></span><button class="text-button" data-command="document">Page setup <span id="page-size"></span></button></div>
+    <div id="canvas-host" tabindex="0" aria-label="Poster canvas. Use drawing tools or select objects.">
+      <svg id="viewport" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="canvas-grid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r=".55" fill="#78847f" opacity=".3"/></pattern></defs><g id="world"><svg id="artwork" xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"></svg><rect id="grid-overlay" width="1200" height="800" fill="url(#canvas-grid)" pointer-events="none" hidden></rect><g id="smart-guide-overlay" pointer-events="none"></g><g id="drawing-measurement" pointer-events="none"></g><g id="guide-overlay" pointer-events="none"></g><g id="hover-overlay" pointer-events="none"></g><g id="overlay"></g><g id="text-edit-overlay" pointer-events="none"></g><g id="text-overflow-overlay" pointer-events="none"></g></g></svg>
+    </div>
+    <div class="canvas-bottomline"><span id="canvas-unit-label">Units: points</span><div><button class="text-button" id="snap-button" data-command="snap">Grid snap off</button><span class="divider"></span><button class="icon-button" data-command="zoom-out" aria-label="Zoom out">−</button><button class="text-button zoom-label" data-command="fit" id="zoom-label">Fit</button><button class="icon-button" data-command="zoom-in" aria-label="Zoom in">+</button></div></div>
+  </section>
+  <aside class="inspector">
+    <div class="inspector-title"><h2>Properties</h2><span id="selection-badge">Poster</span></div>
+    <section id="live-text-panel" class="live-text-panel" hidden><div class="live-text-heading"><strong>Edit text</strong><div><button id="text-cancel" type="button">Cancel</button><button id="text-done" type="button">Done</button></div></div><textarea id="text-editor" aria-label="Edit text on canvas" spellcheck="false" wrap="off"></textarea><div class="live-text-symbols" aria-label="Scientific symbols"><button type="button" data-text-symbol="α">α</button><button type="button" data-text-symbol="β">β</button><button type="button" data-text-symbol="μ">μ</button><button type="button" data-text-symbol="Δ">Δ</button><button type="button" data-text-symbol="±">±</button><button type="button" data-text-symbol="×">×</button><button type="button" data-text-symbol="≤">≤</button><button type="button" data-text-symbol="≥">≥</button><button type="button" data-text-symbol="°">°</button></div><div class="field-row"><label>Text width · pt<input id="text-wrap-width" data-live-text-setting type="number" min="0" step="any"></label><label>Line spacing<input id="text-live-spacing" data-live-text-setting type="number" min=".5" max="5" step=".05" value="1.25"></label></div><p class="muted">Click text to place the caret. Drag to select. ⌘Enter finishes; Esc cancels.</p></section>
+    <section id="opacity-panel" class="opacity-panel" hidden><label for="opacity-slider">Opacity</label><input id="opacity-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Opacity slider"><input id="opacity-number" data-prop="opacity" type="number" min="0" max="100" step="1" value="100" aria-label="Opacity percentage"><span>%</span></section>
+    <section class="palette-panel" aria-label="Color palette"><div class="palette-heading"><div class="paint-target"><button id="palette-fill" class="active" type="button">Fill</button><button id="palette-stroke" type="button">Stroke</button></div><button id="palette-library" type="button" title="Browse palettes with color previews">Palettes…</button></div><select id="palette-source" aria-label="Palette"></select><div id="color-swatches" class="color-swatches"></div><div class="palette-bottom"><input id="palette-custom" type="color" value="#34383d" aria-label="Custom color"><span id="palette-value">#34383D</span><button id="eyedropper-button" type="button" title="Sample a poster color (I)">Eyedropper <kbd>I</kbd></button></div></section>
+    <div id="empty-inspector"><h3>No selection</h3><p>Select an element to edit its properties. Use Select matching to make changes across the poster.</p><button class="button full" data-command="open">Open poster…</button><button class="text-button" data-command="new">New poster…</button><div class="tip-card"><p>To update a font throughout the poster, select a text element and choose <strong>Select matching → Same font</strong>.</p></div></div>
+    <div id="selection-inspector" hidden>
+      <label class="object-name-field">Name<input id="object-name" placeholder="Selection name"></label>
+      <p id="object-text-status" class="muted" aria-live="polite" hidden></p>
+      <section class="property-section" id="arrow-properties" hidden><h3>Arrows &amp; line ends</h3><svg id="arrow-preview" viewBox="0 0 200 34" aria-label="Arrow style preview"></svg><div class="field-row"><label>Start<select id="arrow-start" aria-label="Start arrowhead"></select></label><label>End<select id="arrow-end" aria-label="End arrowhead"></select></label></div><div class="field-row"><label>Head scale<input id="arrow-scale" type="number" min="1" max="16" step=".5" value="5"></label><label id="arrow-shape-field">Shape<select id="arrow-shape" aria-label="Selected arrow shape"><option value="straight">Straight</option><option value="curve">Curved</option><option value="elbow">Elbow</option></select></label></div><p class="muted">Head size follows the line weight. Dash and color are set in Appearance.</p></section>
+      <section class="property-section"><h3>Position &amp; size <select id="geometry-units" aria-label="Position and size units"><option value="pt">pt</option><option value="mm">mm</option><option value="in">in</option></select></h3><div class="field-row"><label>X<input type="number" data-geometry="x" step=".1"></label><label>Y<input type="number" data-geometry="y" step=".1"></label></div><div class="field-row"><label>W<input type="number" data-geometry="width" min=".01" step=".1"></label><label>H<input type="number" data-geometry="height" min=".01" step=".1"></label></div><div class="field-row"><label>Angle · ° from vertical<input id="rotate-value" type="number" value="0" step="any" title="Absolute page angle: 0° vertical, 90° horizontal"></label><label class="checkbox-label"><input id="aspect-lock" type="checkbox" title="Hold Shift to lock proportions while dragging a corner"> Lock ratio</label></div><label class="checkbox-label"><input id="scale-appearance" type="checkbox"> Scale text</label></section>
+      <section class="property-section" id="text-properties" hidden><h3>Typography</h3><label>Font<input data-prop="font-family" list="font-list" placeholder="Mixed" autocomplete="off"></label><div class="field-row"><label>Size · pt<input data-prop="font-size" type="number" min=".1" max="2000" step=".5"></label><label>Line spacing<input id="line-spacing" type="number" min=".5" max="5" value="1.25" step=".05"></label></div><div class="format-row"><button class="format-button" data-command="bold" aria-label="Bold" aria-pressed="false" title="Bold"><b>B</b></button><button class="format-button" data-command="italic" aria-label="Italic" aria-pressed="false" title="Italic"><i>I</i></button><button class="format-button" data-command="superscript" aria-label="Superscript" aria-pressed="false" title="Superscript">x²</button><button class="format-button" data-command="subscript" aria-label="Subscript" aria-pressed="false" title="Subscript">x₂</button><span class="divider"></span><button class="format-button" data-anchor="start" title="Align text left">≡←</button><button class="format-button" data-anchor="middle" title="Align text center">≡</button><button class="format-button" data-anchor="end" title="Align text right">→≡</button></div><div class="field-row text-actions">
+          <button class="button" id="edit-text-live" data-command="edit-text">Edit text live</button>
+          <button class="button" id="reflow-text" data-command="reflow-text" hidden>Reflow text…</button>
+        </div><div id="object-text-options" hidden><label>Text layout<select id="object-text-mode" data-live-text-setting aria-label="Object text layout"><option value="area">Inside shape</option><option value="path">Along path</option></select></label><label id="text-padding-field">Inset · pt<input id="text-padding" data-live-text-setting type="number" min="0" step="any" value="4"></label><div id="path-text-fields" class="field-row"><label>Start · %<input id="path-text-start" data-live-text-setting type="number" min="0" max="100" step="1" value="50"></label><label>Baseline · pt<input id="path-text-baseline" data-live-text-setting type="number" step="any" value="0"></label></div></div></section>
+      <section class="property-section" id="shape-text-properties" hidden>
+        <h3>Object text</h3>
+        <label id="text-vertical-align-field" hidden>Vertical alignment
+          <select id="text-vertical-align" data-live-text-setting><option value="top">Top</option><option value="center">Center</option></select>
+        </label>
+        <button class="button full" id="edit-attached-text" data-command="edit-text">Edit attached text</button>
+      </section>
+      <section class="property-section"><h3>Appearance</h3><div class="paint-row"><input type="color" id="fill-color" value="#254e46" aria-label="Fill color"><label>Fill<input data-prop="fill" placeholder="Mixed / none"></label><button class="none-button" data-none="fill" title="Remove fill" aria-label="Remove fill">∅</button></div><div class="paint-row"><input type="color" id="stroke-color" value="#254e46" aria-label="Stroke color"><label>Stroke<input data-prop="stroke" placeholder="Mixed / none"></label><button class="none-button" data-none="stroke" title="Remove stroke" aria-label="Remove stroke">∅</button></div><div class="field-row"><label>Line weight · pt<input data-prop="stroke-width" type="number" min="0" step=".1"></label></div><div class="field-row"><label>Dash<select data-prop="stroke-dasharray"><option value="none">Solid</option><option value="8 4">Dashed</option><option value="2 4">Dotted</option><option value="12 4 2 4">Dash dot</option></select></label><label>Line ends<select data-prop="stroke-linecap"><option value="butt">Flat</option><option value="round">Round</option><option value="square">Square</option></select></label></div><div class="field-row"><label>Line joins<select data-prop="stroke-linejoin"><option value="miter">Miter</option><option value="round">Round</option><option value="bevel">Bevel</option></select></label><label>Blend<select data-prop="mix-blend-mode"><option value="normal">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option></select></label></div></section>
+
+      <section class="property-section"><h3>Align &amp; distribute<select id="align-reference" aria-label="Alignment reference"><option value="selection">Selection</option><option value="page">Page</option><option value="fixed">Fixed object</option></select></h3>
+        <div class="field-row fixed-spacing" id="fixed-spacing" hidden>
+          <label>Fixed object<select id="fixed-reference"></select></label>
+          <label><span id="fixed-gap-unit">Gap · pt</span><input id="fixed-gap" type="number" min="0" step="any" required></label>
+        </div>
+        <div class="align-grid"><button data-align="left" title="Align left">⊢</button><button data-align="center" title="Align horizontal centers">↔</button><button data-align="right" title="Align right">⊣</button><button data-align="top" title="Align top">⊤</button><button data-align="middle" title="Align vertical centers">↕</button><button data-align="bottom" title="Align bottom">⊥</button><button data-distribute="x" title="Distribute horizontally">⋮⋮⋮</button><button data-distribute="y" title="Distribute vertically">☷</button></div><div class="field-row panel-layout-actions"><button class="button" data-command="panel-labels">Panel letters…</button><button class="button" data-command="panel-grid">Arrange…</button></div></section>
+      <section class="property-section" id="figure-properties" hidden><h3>Placed figure</h3><p id="figure-source" class="muted"></p><button class="button full" data-command="replace-figure">Replace figure…</button></section>
+      <section class="property-section" id="image-properties" hidden><h3>Image</h3><p id="image-resolution" class="muted"></p><div class="field-row"><button class="button" data-command="crop">Crop…</button><button class="button" data-command="replace-image">Replace…</button></div></section>
+      <div class="inspector-footer"><button class="button" data-command="group">Group</button><button class="button" data-command="delete">Delete</button></div>
+    </div>
+    <div class="inspector-about">Gourgen · Local document editing</div>
+  </aside>
+</main>
+<footer class="status-bar"><span id="status-message" role="status">Ready</span><span id="selection-status">Nothing selected</span><span id="autosave-status">Recovery ready</span></footer>
+<datalist id="font-list"></datalist>
+<input type="file" id="open-input" accept=".pdf,.svg,.gourgen,.json" hidden><input type="file" id="place-input" accept=".pdf,.svg,image/png,image/jpeg,image/webp" multiple hidden><input type="file" id="replace-input" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="replace-figure-input" accept=".pdf,.svg,image/png,image/jpeg,image/webp" hidden>
+<dialog id="dialog" aria-labelledby="dialog-title"><form method="dialog" class="dialog-shell"><div class="dialog-heading"><div><span class="eyebrow" id="dialog-eyebrow">GOURGEN</span><h2 id="dialog-title"></h2></div><button class="icon-button" type="button" data-dialog-cancel aria-label="Close dialog">×</button></div><div id="dialog-content"></div><div class="dialog-actions"><button class="button" type="button" data-dialog-cancel>Cancel</button><button class="button primary" id="dialog-submit" value="confirm">Continue</button></div></form></dialog>
+<div class="busy-overlay" id="busy" hidden><div class="busy-card"><div class="spinner"></div><h2 id="busy-title">Working locally…</h2><p>Your files stay on this Mac.</p></div></div>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

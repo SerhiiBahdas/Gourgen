@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to figure or poster editing
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do?
+      description: Describe your figure or poster workflow and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would make it easier?
+      description: A screenshot, sketch, or shareable example is welcome.
+    validations:
+      required: false
