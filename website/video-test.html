@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Video test — Gourgen</title>
+<style>
+body{font:16px/1.45 -apple-system,sans-serif;margin:1rem;color:#30252b}
+h1{font-size:1.3rem}h2{font-size:1rem;margin:1.4rem 0 .4rem}
+video{display:block;width:100%;max-width:520px;aspect-ratio:16/9;background:#eee;border:1px solid #ccc;border-radius:8px}
+pre{white-space:pre-wrap;font-size:.8rem;background:#f6f1ef;padding:.6rem;border-radius:6px;min-height:1.2rem;margin:.4rem 0 0}
+p{margin:.3rem 0}
+</style>
+</head>
+<body>
+<h1>Video test</h1>
+<p>Tap play on each video, A to E. Then send a screenshot of this whole page.</p>
+<pre id="ua"></pre>
+<h2>A. As on the site now</h2>
+<video data-name="A" controls playsinline preload="metadata" poster="images/posters-2.webp"><source src="local-media/posters-2.mp4" type="video/mp4"><track kind="captions" src="local-media/posters-2.vtt" srclang="en" label="English"></video>
+<h2>B. As on the site before</h2>
+<video data-name="B" controls playsinline preload="none" poster="images/posters-2.webp"><source src="local-media/posters-2.mp4" type="video/mp4"><track kind="captions" src="local-media/posters-2.vtt" srclang="en" label="English"></video>
+<h2>C. Plain video, nothing else</h2>
+<video data-name="C" controls playsinline src="local-media/posters-2.mp4"></video>
+<h2>D. Plain, with cover image</h2>
+<video data-name="D" controls playsinline poster="images/posters-2.webp" src="local-media/posters-2.mp4"></video>
+<h2>E. Plain, with captions</h2>
+<video data-name="E" controls playsinline src="local-media/posters-2.mp4"><track kind="captions" src="local-media/posters-2.vtt" srclang="en" label="English"></video>
+<script>
+document.getElementById('ua').textContent = navigator.userAgent;
+for (const video of document.querySelectorAll('video')) {
+  const log = document.createElement('pre');
+  video.after(log);
+  const seen = [];
+  const note = text => { seen.push(text); log.textContent = video.dataset.name + ': ' + seen.join(' > '); };
+  for (const name of ['loadstart','loadedmetadata','canplay','play','playing','waiting','stalled','abort','emptied','pause','ended'])
+    video.addEventListener(name, () => note(name));
+  video.addEventListener('error', () => note('ERROR ' + (video.error ? video.error.code + ' ' + video.error.message : 'source')), true);
+  note('ready=' + video.readyState);
+}
+</script>
+</body>
+</html>
