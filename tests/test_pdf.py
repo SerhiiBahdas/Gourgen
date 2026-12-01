@@ -2,12 +2,13 @@
 import io
 import base64
 import json
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import pymupdf
 from PIL import Image
-from pdf_engine import inspect_pdf, parse_svg, render_export, tag, merge_font_subsets, GlyphFont, FontCatalog, prepare_saved_pdf_fonts
+from pdf_engine import inspect_pdf, parse_svg, render_export, tag, merge_font_subsets, GlyphFont, FontCatalog, prepare_saved_pdf_fonts, substitute_family
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -297,6 +298,121 @@ class PDFTests(unittest.TestCase):
         self.assertEqual(len(merged),1)
         font=GlyphFont(base64.b64decode(merged[0]['data']))
         self.assertTrue(font.glyph('A'));self.assertTrue(font.glyph('B'))
+
+    def matplotlib_type3_page(self):
+        """A page written the way Matplotlib writes text in its default Type 3 fonts."""
+        doc=pymupdf.open();page=doc.new_page(width=200,height=100)
+        def add(source,stream=None):
+            xref=doc.get_new_xref();doc.update_object(xref,source)
+            if stream is not None:doc.update_stream(xref,stream)
+            return xref
+        advances={'period':300,'zero':600,'four':600}
+        glyphs={name:add('<<>>',b'%d 0 0 0 500 700 d1 0 0 500 700 re f'%advance) for name,advance in advances.items()}
+        widths=[0]*256
+        for code,name in ((46,'period'),(48,'zero'),(52,'four')):widths[code]=advances[name]
+        descriptor=add('<< /Type /FontDescriptor /FontName /BMQQDV+TestSans /Flags 32 /FontBBox [-100 -200 1000 900] /Ascent 900 /Descent -200 /CapHeight 0 /XHeight 0 /ItalicAngle 0 /StemV 0 >>')
+        font=add('<< /Type /Font /Subtype /Type3 /Name /BMQQDV+TestSans /BaseFont /BMQQDV+TestSans /FontBBox [-100 -200 1000 900] '
+            '/FontMatrix [.001 0 0 .001 0 0] /CharProcs << %s >> /Encoding << /Type /Encoding /Differences [46 /period 48 /zero 52 /four] >> '
+            '/FirstChar 0 /LastChar 255 /Widths [%s] /FontDescriptor %d 0 R >>'%(' '.join('/%s %d 0 R'%item for item in glyphs.items()),' '.join(map(str,widths)),descriptor))
+        # A glyph outside the 8-bit encoding is drawn as a form named after the font and the glyph.
+        minus=add('<< /Type /XObject /Subtype /Form /BBox [-100 -200 1000 900] >>',b'100 300 m 700 300 l 700 380 l 100 380 l h f')
+        content=add('<<>>',b'q 1 0 0 1 20 50 cm BT /F1 10 Tf 8 0 Td [(0.4)] TJ ET q 0.01 0 0 0.01 0 0 cm /F1-TestSans-minus Do Q Q\n'
+            b'q 1 0 0 1 28 30 cm BT /F1 10 Tf 0 0 Td [(0.0)] TJ ET Q\n')
+        doc.xref_set_key(page.xref,'Resources','<< /Font << /F1 %d 0 R >> /XObject << /F1-TestSans-minus %d 0 R >> >>'%(font,minus))
+        doc.xref_set_key(page.xref,'Contents','%d 0 R'%content)
+        data=doc.tobytes();doc.close();return data
+
+    def test_matplotlib_type3_labels_gain_their_minus_sign_and_an_installed_font(self):
+        result=inspect_pdf(self.matplotlib_type3_page())
+        self.assertEqual(result['stats']['substitutedFonts'],{'TestSans':'Arial'})
+        self.assertTrue(any('TestSans' in warning and 'Arial' in warning for warning in result['warnings']))
+        root=ET.fromstring(result['svg'])
+        # The minus sign is a character of its label, not an outline beside it.
+        self.assertFalse([group for group in root.iter(tag('g')) if group.get('clip-path')])
+        self.assertFalse(list(root.iter(tag('clipPath'))))
+        labels={''.join(text.itertext()):text for text in root.iter(tag('text'))}
+        self.assertEqual(set(labels),{'\u22120.4','0.0'})
+        arial=GlyphFont(Path('/System/Library/Fonts/Supplemental/Arial.ttf').read_bytes())
+        for content,text in labels.items():
+            self.assertEqual(text.get('font-family'),'Arial')
+            run=text.find(tag('tspan'));xs=[float(value) for value in run.get('x').split()]
+            self.assertEqual(len(xs),len(content))
+            # Each glyph follows the previous one by an Arial advance, not by the Type 3 font's.
+            for index,character in enumerate(content[:-1]):
+                self.assertAlmostEqual(xs[index+1]-xs[index],arial.advance(character)*10,places=3)
+            # Both labels ended at x = 43 pt in the PDF, so they were aligned on the right.
+            origin=float(re.findall(r'[-\d.]+',text.get('transform'))[4])
+            self.assertAlmostEqual(origin+xs[-1]+arial.advance(content[-1])*10,43,places=2)
+
+    def test_exported_text_keeps_word_spaces_and_font_names_when_reopened(self):
+        svg='<svg xmlns="http://www.w3.org/2000/svg"><text font-family="Arial" font-size="10"><tspan y="40" x="10 15 20.56 22.78 28.34 31.12 33.9">Joint 2</tspan></text><text font-family="Arial" font-weight="bold" font-size="10" x="10" y="60">Bold</text></svg>'
+        output,_,warnings=render_export({'svg':svg,'fonts':[],'width':120,'height':80,'format':'pdf','textMode':'editable'})
+        self.assertFalse(warnings)
+        with pymupdf.open(stream=output,filetype='pdf') as pdf:
+            names=sorted(entry[3].split('+')[-1] for entry in pdf[0].get_fonts())
+            for xref in range(1,pdf.xref_length()):self.assertNotIn('Gourgen-',pdf.xref_object(xref))
+        # Another editor matches these names to the installed faces.
+        self.assertEqual(names,['Arial-BoldMT','ArialMT'])
+        imported=inspect_pdf(output)
+        self.assertEqual(imported['stats']['substitutedFonts'],{})
+        labels=[''.join(text.itertext()) for text in ET.fromstring(imported['svg']).iter(tag('text'))]
+        # The PDF draws no glyph for the space. The gap between the words stands for it.
+        self.assertEqual(labels,['Joint 2','Bold'])
+
+    def test_repeated_editable_exports_embed_the_font_every_time(self):
+        import Foundation
+        payload={'svg':'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60"><text font-family="Arial" font-size="10" x="10" y="20">Joint velocity 0.5</text></svg>',
+                 'fonts':[],'width':200,'height':60,'format':'pdf','textMode':'editable'}
+        sizes=[]
+        for attempt in range(3):
+            output,_,warnings=render_export(payload)
+            self.assertFalse(warnings)
+            with pymupdf.open(stream=output,filetype='pdf') as pdf:
+                fonts=pdf[0].get_fonts(full=True)
+                self.assertEqual([(entry[3].split('+')[-1],entry[2]) for entry in fonts],[('ArialMT','TrueType')],'export %d'%(attempt+1))
+                self.assertIn('Joint velocity 0.5',pdf[0].get_text())
+                sizes.append(len(pdf.extract_font(fonts[0][0])[3]))
+            # The app's event loop runs between exports. That is when a font
+            # whose registration has ended stops working for whoever still holds it.
+            Foundation.NSRunLoop.currentRunLoop().runUntilDate_(Foundation.NSDate.dateWithTimeIntervalSinceNow_(.1))
+        self.assertEqual(len(set(sizes)),1)
+        self.assertGreater(sizes[0],5000)
+
+    def test_reopened_label_keeps_characters_from_both_subsets_of_its_font(self):
+        # Cairo embeds Arial twice: one subset for Latin-1, one for every other character.
+        svg=('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120">'
+             '<text font-family="Arial" font-size="10"><tspan y="20" x="10 15.84 21.4 24.18">\u22120.4</tspan></text>'
+             '<path d="M0 30H200" stroke="black"/>'
+             '<text font-family="Arial" font-size="10" x="10" y="40">\u03b1 = 0.05</text>'
+             '<path d="M0 50H200" stroke="black"/>'
+             '<text font-family="Arial" font-size="10"><tspan y="80" x="10 15.84">\u22121</tspan></text>'
+             '<text font-family="Arial" font-size="10" x="90" y="80">\u03b2</text>'
+             '<text font-family="Arial" font-weight="bold" font-size="10" x="96" y="80">B</text></svg>')
+        output,_,warnings=render_export({'svg':svg,'fonts':[],'width':200,'height':120,'format':'pdf','textMode':'editable'})
+        self.assertFalse(warnings)
+        imported=inspect_pdf(output)
+        texts=list(ET.fromstring(imported['svg']).iter(tag('text')))
+        # Each label is one object again. A label further along the line, or in another face, stays its own.
+        self.assertEqual([''.join(text.itertext()) for text in texts],['\u22120.4','\u03b1 = 0.05','\u22121','\u03b2','B'])
+        label=texts[0];first,second=label.findall(tag('tspan'))
+        self.assertEqual((first.text,second.text),('\u2212','0.4'))
+        # Both runs keep their own subset, so every character still has its glyph.
+        families=[run.get('font-family') for run in (first,second)]
+        self.assertEqual(len(set(families)),2)
+        self.assertEqual({family.split('+')[-1] for family in families},{'ArialMT'})
+        self.assertLessEqual(set(families),{font['name'] for font in imported['fonts']})
+        self.assertIsNone(first.get('data-continues-run'));self.assertEqual(second.get('data-continues-run'),'true')
+
+    def test_unembedded_fonts_fall_back_by_family_class(self):
+        self.assertEqual(substitute_family('DejaVuSans'),'Arial')
+        self.assertEqual(substitute_family('BMQQDV+DejaVuSans-Bold'),'Arial')
+        self.assertEqual(substitute_family('DejaVuSerif'),'Times New Roman')
+        self.assertEqual(substitute_family('DejaVuSansMono'),'Courier New')
+        self.assertEqual(substitute_family('Times-Roman'),'Times New Roman')
+        self.assertEqual(substitute_family('CMR10'),'Times New Roman')
+        self.assertEqual(substitute_family('UnknownFace'),'Arial')
+        # Standing in for a symbol font would show the wrong signs.
+        self.assertIsNone(substitute_family('Symbol'))
 
     def test_local_quoted_clip_reference_is_allowed(self):
         parse_svg('<svg xmlns="http://www.w3.org/2000/svg"><g clip-path="url(&quot;#clip&quot;)"/></svg>')

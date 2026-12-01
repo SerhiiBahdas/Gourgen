@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import sys
 import tempfile
 import hashlib
+import os
 from contextlib import contextmanager
 from collections import Counter
 from pathlib import Path
@@ -128,14 +129,17 @@ def inspect_pdf(data: bytes, page_index: int | None = 0):
             except (RuntimeError, ValueError):
                 pass
         source = page.get_svg_image(text_as_path=False)
-        source, fonts = repair_pdf_fonts(page, source, fonts)
+        source, fonts, substituted = repair_pdf_fonts(page, source, fonts)
         return {
             'svg': source, 'fonts': fonts,
             'width': page.rect.width, 'height': page.rect.height,
             'pages': len(document), 'page': page_index,
             'stats': {'textSpans': len(spans), 'paths': len(page.get_drawings()),
-                      'images': len(page.get_images()), 'fontFamilies': dict(Counter(s['font'] for s in spans))},
-            'warnings': ['PDF text retains its original positions. Use Reflow text to turn selected runs into a text box.']
+                      'images': len(page.get_images()), 'fontFamilies': dict(Counter(s['font'] for s in spans)),
+                      'substitutedFonts': substituted},
+            'warnings': ['PDF text retains its original positions. Use Reflow text to turn selected runs into a text box.']+[
+                'This PDF does not carry %s as a reusable font. Its text is set in %s, with that font\'s spacing.' % pair
+                for pair in sorted(substituted.items())]
         }
 
 
@@ -166,6 +170,334 @@ def prepare_saved_pdf_fonts(assets):
         except Exception:
             prepared.append(asset)
     return prepared
+
+
+NUMBER = re.compile(r'[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?')
+XML_SPACE = '{http://www.w3.org/XML/1998/namespace}space'
+# A gap this wide between two glyphs of a run, in ems, separates two words.
+WORD_GAP = .15
+CONTENT_TOKEN = re.compile(rb'\((?:\\.|[^\\()])*\)|<<|>>|<[^>]*>|/[^\s/\[\]()<>{}%]*|%[^\r\n]*|[\[\]{}]|[^\s/\[\]()<>{}%]+', re.S)
+CONTENT_OPERAND = re.compile(rb'[/(<\[\]{}]|[-+]?(?:\d+\.?\d*|\.\d+)$')
+
+
+def numbers(value):
+    return [float(v) for v in NUMBER.findall(value or '')]
+
+
+def coordinates(values):
+    return ' '.join(('%.6f' % value).rstrip('0').rstrip('.') or '0' for value in values)
+
+
+def multiply_matrices(a, b):
+    """Compose two affine matrices. The result applies b, then a."""
+    return (a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5])
+
+
+def invert_matrix(m):
+    d=m[0]*m[3]-m[1]*m[2]
+    return (m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d)
+
+
+def transform_point(m, x, y):
+    return m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]
+
+
+def parse_transform(value):
+    result=(1,0,0,1,0,0)
+    for operation,content in re.findall(r'(matrix|translate|scale|rotate)\(([^)]+)\)',value or ''):
+        n=numbers(content)
+        if operation=='matrix' and len(n)==6:m=tuple(n)
+        elif operation=='translate':m=(1,0,0,1,n[0],n[1] if len(n)>1 else 0)
+        elif operation=='scale':m=(n[0],0,0,n[1] if len(n)>1 else n[0],0,0)
+        else:continue
+        result=multiply_matrices(result,m)
+    return result
+
+
+def text_elements(root):
+    """Yield each text element with its matrix in page coordinates."""
+    def visit(element,parent):
+        matrix=multiply_matrices(parent,parse_transform(element.get('transform')))
+        if element.tag==tag('text'):yield element,matrix
+        else:
+            for child in element:yield from visit(child,matrix)
+    yield from visit(root,(1,0,0,1,0,0))
+
+
+def text_runs(text):
+    """The elements of a text object that hold characters and positions."""
+    return [run for run in (text,*text.iter(tag('tspan'))) if run.text]
+
+
+def font_size(text, run=None):
+    for element in (run,text):
+        found=numbers(element.get('font-size')) if element is not None else []
+        if found:return found[0]
+    return 0
+
+
+def face_name(value):
+    return re.sub(r'^[A-Z]{6}\+','',(value or '').split(',')[0].strip(' "\''))
+
+
+def glyph_form_draws(page):
+    """Find the characters that Matplotlib drew as forms instead of text.
+
+    A Type 3 font encodes 256 characters. Matplotlib draws every other glyph of
+    such a font, usually a minus sign or a Greek letter, as a form named after
+    the font and the glyph. Each draw is returned as its character, its font,
+    the glyph matrix and the matrix of the text block it belongs to, both in
+    page coordinates.
+    """
+    from fontTools.agl import toUnicode
+    document=page.parent
+    faces={face_name(entry[3]) for entry in page.get_fonts(full=True) if entry[2]=='Type3' and entry[3]}
+    forms={}
+    for xref,name,*_ in (page.get_xobjects() if faces else []):
+        prefix,separator,glyph=name.rpartition('-')
+        face=next((face for face in faces if prefix==face or prefix.endswith('-'+face)),None)
+        character=toUnicode(glyph) if separator and face else ''
+        if len(character)==1 and character.isprintable() and not character.isspace() and document.xref_get_key(xref,'Matrix')[0]=='null':
+            forms[name.encode('latin-1','replace')]=(character,face)
+    if not forms:return []
+    page_matrix=multiply_matrices(tuple(page.rotation_matrix),tuple(page.transformation_matrix))
+    draws=[];stack=[];current=(1,0,0,1,0,0);operands=[]
+    for token in CONTENT_TOKEN.findall(page.read_contents()):
+        if token[:1]==b'%':continue
+        if CONTENT_OPERAND.match(token):
+            operands.append(token);continue
+        if token==b'q':stack.append(current)
+        elif token==b'Q':current=stack.pop() if stack else current
+        elif token==b'cm' and len(operands)>=6:
+            try:current=multiply_matrices(current,tuple(float(value) for value in operands[-6:]))
+            except ValueError:pass
+        elif token==b'Do' and stack and operands and operands[-1][1:] in forms:
+            draws.append((*forms[operands[-1][1:]],multiply_matrices(page_matrix,current),multiply_matrices(page_matrix,stack[-1])))
+        operands=[]
+    return draws
+
+
+def restore_glyph_forms(page, root, run_advances):
+    """Return glyphs that a PDF drew as separate outlines to their text.
+
+    Left as outlines, a minus sign is a shape beside its number: it does not
+    follow the label's font or size, and it is missing when the label is edited.
+    """
+    draws=glyph_form_draws(page)
+    if not draws:return
+    parents={child:parent for parent in root.iter() for child in parent}
+    clips={element.get('id'):element for element in root.iter(tag('clipPath'))}
+    outlines=[]
+    for group in root.iter(tag('g')):
+        reference=re.fullmatch(r'url\(#([^)]+)\)',group.get('clip-path',''))
+        children=list(group)
+        if reference and reference[1] in clips and len(children)==1 and children[0].tag==tag('path') and 'stroke' not in children[0].attrib:
+            outlines.append((group,parse_transform(children[0].get('transform'))))
+    texts=list(text_elements(root))
+    close=lambda a,b,tolerance:all(abs(x-y)<=tolerance for x,y in zip(a,b))
+    def page_matrix_of(element):
+        matrix=(1,0,0,1,0,0);node=parents.get(element)
+        while node is not None:
+            matrix=multiply_matrices(parse_transform(node.get('transform')),matrix);node=parents.get(node)
+        return matrix
+    for character,face,glyph,frame in draws:
+        scale=math.hypot(glyph[0],glyph[1])
+        found=next((item for item in outlines if close(item[1][:4],glyph[:4],scale*1e-3) and close(item[1][4:],glyph[4:],.02)),None)
+        if not found or not scale:continue
+        outlines.remove(found);group=found[0];outline=group[0]
+        # An em is 1,000 glyph units. Text space has y pointing down the page.
+        em=(glyph[0]*1000,glyph[1]*1000,-glyph[2]*1000,-glyph[3]*1000)
+        target=None
+        for text,matrix in texts:
+            size=font_size(text)
+            if size and face_name(text.get('font-family'))==face and close([value*size for value in matrix[:4]],em,scale*5) and close(matrix[4:],frame[4:],.02):
+                target=(text,matrix,size);break
+        if target:
+            text,matrix,size=target
+            x,y=transform_point(invert_matrix(matrix),*glyph[4:])
+            run=next((run for run in text_runs(text) if run in run_advances and len(numbers(run.get('x')))==len(run.text)
+                and abs((numbers(run.get('y')) or [0])[0]-y)<=size*.002+.005),None)
+            if run is None:
+                run=ET.SubElement(text,tag('tspan'),{'y':coordinates([y]),'x':coordinates([x])});run.text=character
+                parents[run]=text;run_advances[run]=[None]
+            else:
+                xs=numbers(run.get('x'));index=sum(1 for value in xs if value<=x)
+                xs.insert(index,x);run.text=run.text[:index]+character+run.text[index:]
+                run.set('x',coordinates(xs));run_advances[run].insert(index,None)
+        else:
+            placed=(frame[0],frame[1],-frame[2],-frame[3],frame[4],frame[5])
+            size=scale*1000/(math.hypot(frame[0],frame[1]) or 1)
+            x,y=transform_point(invert_matrix(placed),*glyph[4:])
+            local=multiply_matrices(invert_matrix(page_matrix_of(group)),placed)
+            text=ET.Element(tag('text'),{XML_SPACE:'preserve','transform':'matrix(%s)'%coordinates(local),
+                'font-size':coordinates([size]),'font-family':face,
+                **{name:outline.get(name) for name in ('fill','fill-opacity') if outline.get(name)}})
+            run=ET.SubElement(text,tag('tspan'),{'y':coordinates([y]),'x':coordinates([x])});run.text=character
+            parent=parents[group];parent.insert(list(parent).index(group),text)
+            parents[text]=parent;parents[run]=text;run_advances[run]=[None];texts.append((text,placed))
+        parents[group].remove(group)
+        clip=clips.get(group.get('clip-path')[5:-1])
+        if clip is not None and clip in parents and not any(element.get('clip-path')==group.get('clip-path') for element in root.iter()):
+            parents[clip].remove(clip)
+
+
+def join_split_runs(root, run_advances):
+    """Rejoin a line of text that a PDF split where its font changes subset.
+
+    A PDF writer embeds one face as a subset per encoding. The minus sign or
+    Greek letter of a label then sits in another subset than its Latin
+    characters, and is read as a text object of its own beside the label. Text
+    that continues a baseline in another subset of the same face returns to the
+    object it continues.
+    """
+    shared=lambda text:{name:value for name,value in text.attrib.items() if name not in ('font-family','transform','data-unencoded-text')}
+    def runs_of(text):
+        runs=text_runs(text)
+        return runs if runs and not text.text and len(runs)==len(text) else None
+    def gap_between(first,second):
+        """The space from the end of the first object's last run to the start of the second, if they are one line."""
+        before,after=runs_of(first),runs_of(second)
+        if not before or not after or shared(first)!=shared(second):return None
+        if any(abs(a-b)>1e-6 for a,b in zip(parse_transform(first.get('transform')),parse_transform(second.get('transform')))):return None
+        last,next_run=before[-1],after[0]
+        families=[run.get('font-family') or text.get('font-family','') for text,run in ((first,last),(second,next_run))]
+        if families[0]==families[1] or not face_name(families[0]) or face_name(families[0])!=face_name(families[1]):return None
+        size=font_size(first);advances=run_advances.get(last)
+        xs,ys,next_xs,next_ys=(numbers(run.get(name)) for run in (last,next_run) for name in ('x','y'))
+        if not size or not advances or advances[-1] is None or len(xs)!=len(last.text) or not next_xs or len(ys)!=1 or len(next_ys)!=1:return None
+        gap=next_xs[0]-(xs[-1]+advances[-1]*size)
+        return gap if abs(ys[0]-next_ys[0])<=size*.02 and -.2*size<=gap<=.8*size else None
+    for parent in list(root.iter()):
+        current=None
+        for child in list(parent):
+            gap=gap_between(current,child) if current is not None and child.tag==tag('text') else None
+            if gap is None:
+                current=child if child.tag==tag('text') else None
+                continue
+            last=runs_of(current)[-1];size=font_size(current)
+            if gap>size*WORD_GAP and not last.text[-1].isspace() and not child[0].text[0].isspace():
+                xs=numbers(last.get('x'));advances=run_advances[last]
+                xs.append(xs[-1]+advances[-1]*size);last.text+=' ';last.set('x',coordinates(xs));advances.append(gap/size)
+            # The editor keeps this run against the end of the one before it when the font or size changes.
+            child[0].set('data-continues-run','true')
+            for run in list(child):
+                # A run that took its font from the object it leaves now names that font itself.
+                if not run.get('font-family'):run.set('font-family',child.get('font-family',''))
+                current.append(run)
+            if 'data-unencoded-text' in child.attrib:current.set('data-unencoded-text',child.get('data-unencoded-text'))
+            parent.remove(child)
+
+
+def separate_words(root, run_advances):
+    """Write a space where a positioned run leaves a word gap without a space glyph.
+
+    Many PDF writers place each word and omit the space between them. A text
+    object read without those spaces lists and edits as one long word.
+    """
+    for text in root.iter(tag('text')):
+        for run in text_runs(text):
+            advances=run_advances.get(run);xs=numbers(run.get('x'));size=font_size(text,run)
+            if not advances or not size or not len(xs)==len(run.text)==len(advances):continue
+            characters=list(run.text)
+            for index in range(len(xs)-1,0,-1):
+                advance=advances[index-1]
+                if advance is None or characters[index-1].isspace() or characters[index].isspace():continue
+                end=xs[index-1]+advance*size;gap=xs[index]-end
+                if gap>size*WORD_GAP:
+                    characters.insert(index,' ');xs.insert(index,end);advances.insert(index,gap/size)
+            if len(characters)!=len(run.text):
+                run.text=''.join(characters);run.set('x',coordinates(xs))
+
+
+SUBSTITUTE_FAMILIES = (
+    ('Courier New', r'mono|courier|consol|menlo|monaco|typewriter|^cmtt'),
+    ('Arial', r'sans|arial|helvet|grotesk|gothic|verdana|tahoma|calibri|roboto|lato|myriad|frutiger|univers|futura|avenir|segoe|lucida|trebuchet|gill|optima|^cmss|nimbussan|(?:dejavu|vera|liberation|noto)(?!serif)'),
+    ('Times New Roman', r'serif|times|georgia|garamond|palatino|cambria|bookman|schoolbook|minion|^cm|computermodern|stix|charter|baskerville|didot|bodoni|caslon|roman|libertin|utopia|nimbusrom'),
+)
+SYMBOL_FAMILIES = r'symbol|dingbat|wingding|webding|^cmsy|^cmex|^msam|^msbm|awesome|icons?$'
+
+
+def substitute_family(name):
+    """Choose the installed family that stands in for a font a PDF does not carry."""
+    key=clean_font_name(name)
+    if re.search(SYMBOL_FAMILIES,key):return None
+    return next((family for family,pattern in SUBSTITUTE_FAMILIES if re.search(pattern,key)),'Arial')
+
+
+def substitute_missing_fonts(root, assets, run_advances):
+    """Set text whose font the PDF does not carry in an installed family.
+
+    A Type 3 font is a set of drawings, and some PDFs name a font without
+    embedding it. The glyph positions in such a PDF belong to a face that can be
+    neither shown nor exported, so each run is spaced again for its substitute.
+    Returns the substitutions made, as original name to installed family.
+    """
+    embedded={asset['name'] for asset in assets}
+    catalog=None;choices={};substituted={};entries=[]
+    def choose(family,attrs):
+        nonlocal catalog
+        if not family or family in embedded:return None
+        key=(family,attrs.get('font-weight'),attrs.get('font-style'))
+        if key not in choices:
+            catalog=catalog or FontCatalog(assets)
+            known=set(catalog.warnings);catalog.resolve(family,attrs)
+            substitute=substitute_family(family) if catalog.warnings!=known else None
+            choices[key]=None
+            if substitute:
+                cleaned=clean_font_name(family)
+                style={'font-weight':'bold' if attrs.get('font-weight') in ('bold','600','700','800','900') or re.search(r'bold|black|heavy|demi',cleaned) else 'normal',
+                       'font-style':'italic' if attrs.get('font-style') in ('italic','oblique') or re.search(r'italic|oblique',cleaned) else 'normal'}
+                choices[key]=(substitute,style,catalog.resolve(substitute,style)[1])
+        return choices[key]
+    for text,matrix in text_elements(root):
+        for run in text_runs(text):
+            attrs={**text.attrib,**run.attrib}
+            family=attrs.get('font-family','').split(',')[0].strip(' "\'')
+            choice=choose(family,attrs)
+            if not choice:continue
+            substitute,style,font=choice
+            substituted[face_name(family)]=substitute
+            for element in {text,run}:
+                # A text object can name one font and a run inside it another.
+                if element.get('font-family','').split(',')[0].strip(' "\'')!=family:continue
+                element.set('font-family',substitute)
+                for name,value in style.items():
+                    if value!='normal' or name in element.attrib:element.set(name,value)
+            xs=numbers(run.get('x'));ys=numbers(run.get('y'));size=font_size(text,run)
+            original=run_advances.get(run)
+            if not xs or len(ys)>1 or not size:continue
+            if not original or not len(xs)==len(run.text)==len(original):
+                # Without a position for every character, let the run flow from its start.
+                run.set('x',coordinates(xs[:1]));continue
+            advances=[font.advance(character)*size for character in run.text]
+            last=original[-1]*size if original[-1] is not None else advances[-1]
+            length=math.hypot(matrix[0],matrix[1]) or 1
+            direction=(matrix[0]/length,matrix[1]/length);y=ys[0] if ys else 0
+            along=lambda x:sum(a*b for a,b in zip(transform_point(matrix,x,y),direction))
+            entries.append({'run':run,'advances':advances,'left':xs[0],'right':xs[-1]+last,
+                'angle':round(math.atan2(matrix[1],matrix[0]),3),'edges':{'left':along(xs[0]),'right':along(xs[-1]+last)}})
+    # A substitute has other widths, so a run cannot keep both of its edges.
+    # Runs of different widths that share an edge or a center were aligned
+    # there, and stay aligned there. A run with no such neighbor keeps its center.
+    tolerance=.3;columns={}
+    for entry in entries:
+        edges=entry['edges'];edges['center']=(edges['left']+edges['right'])/2;entry['width']=edges['right']-edges['left']
+        for kind,value in edges.items():columns.setdefault((entry['angle'],kind,math.floor(value/tolerance)),[]).append(entry)
+    for entry in entries:
+        votes={}
+        for kind,value in entry['edges'].items():
+            cell=math.floor(value/tolerance)
+            votes[kind]=sum(1 for offset in (-1,0,1) for other in columns.get((entry['angle'],kind,cell+offset),())
+                if other is not entry and abs(other['edges'][kind]-value)<=tolerance and abs(other['width']-entry['width'])>.5)
+        best=max(votes.values())
+        anchor=next((kind for kind in ('left','right') if votes[kind]==best and best>votes['center'] and best>votes['right' if kind=='left' else 'left']),'center')
+        total=sum(entry['advances'])
+        start=entry['left'] if anchor=='left' else entry['right']-total if anchor=='right' else (entry['left']+entry['right']-total)/2
+        positions=[]
+        for advance in entry['advances']:
+            positions.append(start);start+=advance
+        entry['run'].set('x',coordinates(positions))
+    return substituted
 
 
 def repair_pdf_fonts(page, source, assets):
@@ -286,18 +618,9 @@ def repair_pdf_fonts(page, source, assets):
                 traces.setdefault(key,[]).append((origin[0],origin[1],(gid,alias,decoded,advance,cluster)))
     root = ET.fromstring(source)
     maps = {}
-    def mul(a,b):
-        return (a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5])
-    def matrix(value):
-        result=(1,0,0,1,0,0)
-        for operation,content in re.findall(r'(matrix|translate|scale|rotate)\(([^)]+)\)',value or ''):
-            n=[float(v) for v in re.findall(r'[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?',content)]
-            if operation=='matrix' and len(n)==6:m=tuple(n)
-            elif operation=='translate':m=(1,0,0,1,n[0],n[1] if len(n)>1 else 0)
-            elif operation=='scale':m=(n[0],0,0,n[1] if len(n)>1 else n[0],0,0)
-            else:continue
-            result=mul(result,m)
-        return result
+    mul,matrix=multiply_matrices,parse_transform
+    # Original advance of each character in a positioned run, in ems.
+    run_advances = {}
     def walk(el,parent=(1,0,0,1,0,0),inherited=None,text_root=None):
         inherited=inherited or {}
         attrs={**inherited,**el.attrib};m=mul(parent,matrix(el.get('transform')))
@@ -356,12 +679,19 @@ def repair_pdf_fonts(page, source, assets):
                         if any(0xe000<=ord(c)<=0xf8ff for c in decoded) and text_root is not None:text_root.set('data-unencoded-text','true')
                     mapping=maps.setdefault(alias or family,{})
                     for letter in decoded:mapping[ord(letter)]=gid
-            el.text=''.join(char for i,char in enumerate(decoded_chars) if i not in skipped)
+            kept=[i for i in range(len(decoded_chars)) if i not in skipped]
+            el.text=''.join(decoded_chars[i] for i in kept)
             if skipped:
                 if len(xs)>1:el.set('x',' '.join(str(value) for i,value in enumerate(xs) if i not in skipped))
                 if len(ys)>1:el.set('y',' '.join(str(value) for i,value in enumerate(ys) if i not in skipped))
+            if len(xs)==len(decoded_chars) and len(ys)<=1 and len(el.text)==len(kept):
+                widths={i:item[3] for i,item in located if item is not None}
+                run_advances[el]=[widths.get(i) for i in kept]
         for child in el:walk(child,m,attrs,text_root)
     walk(root)
+    restore_glyph_forms(page,root,run_advances)
+    join_split_runs(root,run_advances)
+    separate_words(root,run_advances)
     for text in root.iter(tag('text')):
         text.set('data-pdf-text','true')
         alternatives={}
@@ -428,7 +758,9 @@ def repair_pdf_fonts(page, source, assets):
             del el.attrib['mask']
         except Exception:
             continue
-    return ET.tostring(root,encoding='unicode'),merge_font_subsets(assets)
+    assets=merge_font_subsets(assets)
+    substituted=substitute_missing_fonts(root,assets,run_advances)
+    return ET.tostring(root,encoding='unicode'),assets,substituted
 
 
 def merge_font_subsets(assets):
@@ -724,6 +1056,12 @@ def editable_pdf_fonts(root, assets):
     registered_aliases=set()
     aliases={}
     text_maps={}
+    font_names={}
+    # Cairo keeps the face it finds under a name for the life of the process,
+    # and that face stops working once its registration ends here: the next
+    # export under the same name would embed the system's LastResort font. A
+    # name that no other export has used is always looked up afresh.
+    export_key=os.urandom(16)
     with tempfile.TemporaryDirectory(prefix='gourgen-fonts-') as directory:
         try:
             def alias_for(family,attrs):
@@ -732,8 +1070,9 @@ def editable_pdf_fonts(root, assets):
                 if not hasattr(font,'tt'):
                     raise ValueError('Font %s cannot be embedded as editable text. Choose a full installed font or Print PDF.'%family)
                 readable=re.sub(r'[^A-Za-z0-9-]','',re.sub(r'^[A-Z]{6}\+','',name).replace('system:',''))[:28]
-                alias='Gourgen-'+readable+'-'+hashlib.sha256(font.data).hexdigest()[:16]
+                alias='Gourgen-'+readable+'-'+hashlib.sha256(export_key+font.data).hexdigest()[:16]
                 text_maps[alias]=catalog.text_alternatives.get(name,{})
+                font_names[alias]=face_names(font,name)
                 if alias in registered_aliases:
                     aliases[name]=alias;return alias,font
                 table=copy.deepcopy(font.tt)
@@ -768,7 +1107,7 @@ def editable_pdf_fonts(root, assets):
                     element.set('font-weight','normal');element.set('font-style','normal')
                 for child in element:walk(child,attrs)
             walk(root,{})
-            yield catalog.warnings,text_maps
+            yield catalog.warnings,text_maps,font_names
         finally:
             for url in reversed(registrations):
                 CoreText.CTFontManagerUnregisterFontsForURL(url,CoreText.kCTFontManagerScopeProcess,None)
@@ -807,6 +1146,38 @@ def restore_pdf_text_semantics(pdf, text_maps):
             return match.group(1)+body+match.group(3)
         updated=re.sub(r'(\d+\s+beginbfchar\s+)(.*?)(\s+endbfchar)',block,content,flags=re.S)
         if updated!=content:pdf.update_stream(xref,updated.encode('ascii'))
+
+
+def face_names(font, name):
+    """The PostScript and family names other editors know a face by."""
+    def own(identifier):
+        try:value=font.tt['name'].getDebugName(identifier)
+        except Exception:value=None
+        return value if value and value.isprintable() and len(value)<64 and 'Gourgen-' not in value else None
+    postscript=own(6)
+    if not postscript or not re.fullmatch(r'[A-Za-z0-9._-]+',postscript):
+        # A subset taken from a PDF often has no name table. Its asset is named after the PDF font.
+        postscript=face_name(re.sub(r'__face\d+$','',re.sub(r'^system:','',name)))
+        if re.fullmatch(r'Gourgen-.+-[0-9a-f]{16}',postscript):postscript=re.sub(r'^(?:Gourgen-)+|-[0-9a-f]{16}$','',postscript)
+        postscript=re.sub(r'[^A-Za-z0-9._-]','',postscript) or 'Font'
+    return postscript,own(16) or own(1) or postscript
+
+
+def restore_pdf_font_names(pdf, names):
+    """Name each embedded face as other editors know it.
+
+    Export registers every face under a private alias so that Cairo embeds that
+    exact face. The alias has done its work once the PDF exists.
+    """
+    for xref in range(1,pdf.xref_length()):
+        for key in ('BaseFont','FontName','FontFamily'):
+            try:kind,value=pdf.xref_get_key(xref,key)
+            except Exception:break
+            if kind=='name':
+                subset,plus,alias=value[1:].rpartition('+')
+                if alias in names:pdf.xref_set_key(xref,key,'/'+subset+plus+names[alias][0])
+            elif kind=='string' and value in names:
+                pdf.xref_set_key(xref,key,pymupdf.get_pdf_str(names[value][1]))
 
 
 def render_raster(root, payload, fmt, width, height):
@@ -863,7 +1234,7 @@ def render_export(payload):
         return render_raster(root, payload, fmt, width, height)
     editable=payload.get('textMode')=='editable'
     if editable:
-        with editable_pdf_fonts(root,payload.get('fonts',[])) as (font_warnings,text_maps):
+        with editable_pdf_fonts(root,payload.get('fonts',[])) as (font_warnings,text_maps,font_names):
             pdf_data=render_svg(ET.tostring(root,encoding='utf-8'))
             warnings=sorted(font_warnings)
     else:
@@ -871,7 +1242,9 @@ def render_export(payload):
         source=ET.tostring(root,encoding='utf-8')
         pdf_data=render_svg(source)
     with pymupdf.open(stream=pdf_data, filetype='pdf') as pdf:
-        if editable:restore_pdf_text_semantics(pdf,text_maps)
+        if editable:
+            restore_pdf_text_semantics(pdf,text_maps)
+            restore_pdf_font_names(pdf,font_names)
         metadata = pdf.metadata
         metadata['title'] = payload.get('name', 'Gourgen poster')[:200]
         # Retain the actual conversion library's producer attribution.

@@ -5,6 +5,20 @@ export function normalizeAxisAngle(angle){
 }
 export function angleFromVertical(start,end){return normalizeAxisAngle(Math.atan2(end.x-start.x,start.y-end.y)*180/Math.PI);}
 export function angleDelta(current,target){return normalizeAxisAngle(target-current);}
+// Which end of a straight segment a press takes hold of: 0, 1, or null for the
+// middle. An end reaches at most a third of the way in, so the middle of a
+// short line still moves the whole line.
+export function lineEndAt(start,end,point,reach=8){
+  const dx=end.x-start.x,dy=end.y-start.y,length=Math.hypot(dx,dy);
+  if(!(length>0))return null;
+  const along=((point.x-start.x)*dx+(point.y-start.y)*dy)/length,zone=Math.min(reach,length/3);
+  return along<=zone?0:along>=length-zone?1:null;
+}
+// The resize cursor that lies along a segment drawn in screen directions.
+export function lineEndCursor(start,end){
+  const angle=((Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI)%180+180)%180;
+  return angle<22.5||angle>=157.5?'ew-resize':angle<67.5?'nwse-resize':angle<112.5?'ns-resize':'nesw-resize';
+}
 export function guideIndex(items){
   const points=[];
   for(const item of items){

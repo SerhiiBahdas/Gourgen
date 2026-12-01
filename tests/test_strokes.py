@@ -32,3 +32,13 @@ class StrokeResizeTests(unittest.TestCase):
         payload['svg']='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 150 100"><defs><path id="line" d="M10 30H40" stroke="black" fill="none" stroke-width="2"/></defs><use xlink:href="#line" transform="scale(2 .5)" data-fixed-stroke="2" vector-effect="non-scaling-stroke"/></svg>'
         data,_,_=render_export(payload);image=Image.open(io.BytesIO(data)).convert('RGBA')
         self.assertEqual(image.getpixel((40,14)),(0,0,0,255));self.assertEqual(image.getpixel((40,15)),(0,0,0,255))
+
+    def test_resized_clipping_wrapper_clips_at_its_new_place_in_exports(self):
+        # Resizing a clipped curve writes the transform on the wrapper that carries the clipping region.
+        svg=('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><clipPath id="axes"><rect x="40" y="40" width="40" height="40"/></clipPath></defs>'
+             '<g clip-path="url(#axes)" transform="matrix(.5 0 0 .5 0 0)"><rect width="200" height="200" fill="black"/></g></svg>')
+        data,_,_=render_export({'svg':svg,'width':100,'height':100,'format':'png','dpi':72,'fonts':[],'background':'transparent'})
+        image=Image.open(io.BytesIO(data)).convert('RGBA')
+        inside=[(22,22),(30,30),(38,38)];outside=[(18,30),(42,30),(30,18),(30,42),(60,60)]
+        self.assertTrue(all(image.getpixel(point)==(0,0,0,255) for point in inside))
+        self.assertTrue(all(image.getpixel(point)[3]==0 for point in outside))

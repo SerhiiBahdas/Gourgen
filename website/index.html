@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gourgen — Scientific figures and posters for Mac</title>
+<meta name="description" content="Make scientific figures and conference posters on your Mac with Gourgen, a free, open-source editor. Follow the tutorials with the practice files.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gourgen — Scientific figures and posters for Mac">
+<meta property="og:description" content="A free, open-source Mac editor for scientific figures and conference posters, with video tutorials and practice files.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta name="theme-color" content="#8c1c3a">
+<meta property="og:url" content="https://gourgen.app/">
+<meta property="og:image" content="https://gourgen.app/images/figure-window.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gourgen.app/">
+<link rel="alternate" hreflang="en" href="https://gourgen.app/">
+<link rel="alternate" hreflang="uk" href="https://gourgen.app/uk.html">
+<link rel="alternate" hreflang="x-default" href="https://gourgen.app/">
+<link rel="icon" href="images/gourgen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="./" aria-label="Gourgen home"><img width="135" height="30" src="images/wordmark.svg" alt="Gourgen"></a>
+<nav aria-label="Main navigation"><a href="#tutorials">Tutorials</a><a href="#download">Download</a></nav><div class="languages" role="group" aria-label="Site language"><a href="./" lang="en" hreflang="en" aria-current="page"><span class="flag en" aria-hidden="true"></span>English</a><a href="uk.html" lang="uk" hreflang="uk"><span class="flag uk" aria-hidden="true"></span>Українська</a></div></div></header>
+<main id="main">
+<section class="welcome" aria-labelledby="product-name"><div class="wrap opening">
+ <div class="intro"><div class="orchard" role="group" aria-label="Pomegranate branch">
+   <button type="button" class="orchard-fruit" aria-label="Turn the first pomegranate into a flower" aria-pressed="false"></button>
+   <button type="button" class="orchard-fruit" aria-label="Turn the second pomegranate into a flower" aria-pressed="false"></button>
+   <button type="button" class="orchard-fruit" aria-label="Turn the third pomegranate into a flower" aria-pressed="false"></button>
+   <button type="button" class="orchard-fruit" aria-label="Turn the fourth pomegranate into a flower" aria-pressed="false"></button>
+   <button type="button" class="orchard-fruit" aria-label="Turn the fifth pomegranate into a flower" aria-pressed="false"></button>
+  </div>
+  <h1 id="product-name">From plots <br>to <em>paper.</em></h1>
+ <p>Gourgen is a free, open-source Mac app for scientific figures and posters. Bring in the plots from your analysis, arrange them on the page, and check that the labels are easy to read at print size.</p>
+ <div class="actions"><a class="button" href="#download">Download for Mac</a><a class="text-link" href="#tutorials">Watch the tutorials</a></div></div>
+ <figure class="experiment" aria-labelledby="experiment-title"><figcaption><h2 id="experiment-title">Line up two panels</h2><span>Interactive demo</span></figcaption>
+ <div id="bench" class="bench"><div class="paper"><div class="panel fixed"><b>a</b><img src="images/panel-a.svg" alt="Example trajectory from the figure tutorial"></div>
+ <div class="guide" aria-hidden="true"></div>
+ <div class="panel moving"><b>b</b><img draggable="false" src="images/panel-b.svg" alt="Errors across 50 simulations"></div></div></div>
+ <div class="demo-controls"><p aria-live="polite" data-prompt="Drag panel b up until the top edges line up." data-done="The top edges line up.">Drag panel b up until the top edges line up.</p><button type="button" data-align data-go="Align top edges" data-reset="Try again">Align top edges</button></div></figure></div></section>
+ <section class="wrap tour" aria-labelledby="tour-title"><div class="tour-copy"><h2 id="tour-title">Inside Gourgen</h2>
+ <div data-copy="figure"><h3>Build a figure for a paper</h3><p>Keep one panel in place and set the gap to the next one. Select labels that use the same font and update them together. If a coauthor sends a revised plot, replace the original in its frame.</p><a href="#figures-1-lesson">Watch the figure tutorials</a></div>
+ <div data-copy="poster" hidden><h3>Lay out a conference poster</h3><p>Start with the size your conference specifies. Set up the columns, bring in figures from your paper, and run the final checks before you send the PDF to the printer.</p><a href="#posters-1-lesson">Watch the poster tutorials</a></div>
+ </div><figure class="workspace"><div class="screen"><img id="product-image" loading="lazy" width="1920" height="1008" src="images/figure-window.webp" alt="A figure sized for one journal column, open in Gourgen."></div>
+ <figcaption><div role="group" aria-label="Choose a screenshot" class="choices"><button type="button" data-shot="images/figure-window.webp" data-alt="A figure sized for one journal column, open in Gourgen." aria-pressed="true">Figure</button><button type="button" data-shot="images/poster-window.webp" data-alt="A poster board open in Gourgen, with a figure from a paper in its middle column." aria-pressed="false">Poster</button></div><button type="button" class="expand" aria-haspopup="dialog">View full size</button></figcaption></figure></section>
+<section class="wrap lessons" id="tutorials" aria-labelledby="lessons-title"><div class="rule-head"><h2 id="lessons-title">Tutorials</h2><p>Each tutorial comes with the files used in the video, so you can follow along in Gourgen.</p></div>
+<p class="lesson-group">Figures</p>
+<div class="lesson-grid">
+<article id="figures-1-lesson"><h3>Starting with Gourgen</h3><p>Open a plot straight from a notebook and clean it up: fonts, colors, line weights, the legend and the axes. Then save the project and export a PDF.</p>
+<video id="figures-1" controls playsinline preload="none" poster="images/figures-1.webp" aria-label="Starting with Gourgen"><source src="local-media/figures-1.mp4" type="video/mp4"><track kind="captions" src="local-media/figures-1.vtt" srclang="en" label="English"><a href="local-media/figures-1.mp4">Open the video</a></video>
+<div class="lesson-links"><details><summary>Chapters <span>7:24</span></summary><ol data-chapters="figures-1"><li><button type="button" data-time="0"><time>0:00</time> What you&#x27;ll do</button></li>
+<li><button type="button" data-time="20"><time>0:20</time> Open a plot from your notebook</button></li>
+<li><button type="button" data-time="51"><time>0:51</time> Click an object, read what it is</button></li>
+<li><button type="button" data-time="89"><time>1:29</time> Remove the title and the box</button></li>
+<li><button type="button" data-time="121"><time>2:01</time> Tidy the legend</button></li>
+<li><button type="button" data-time="160"><time>2:40</time> Choose your own colors</button></li>
+<li><button type="button" data-time="203"><time>3:23</time> Make the result thicker</button></li>
+<li><button type="button" data-time="221"><time>3:41</time> Make the reference thinner</button></li>
+<li><button type="button" data-time="284"><time>4:44</time> Thin out the numbers</button></li>
+<li><button type="button" data-time="313"><time>5:13</time> End the axes on a tick</button></li>
+<li><button type="button" data-time="360"><time>6:00</time> Save the project and export a PDF</button></li>
+<li><button type="button" data-time="386"><time>6:26</time> Check the file you send</button></li>
+<li><button type="button" data-time="416"><time>6:56</time> Recap</button></li></ol></details><a href="local-media/figures-1-practice.zip" download>Practice files <small>ZIP</small></a></div>
+</article>
+<article id="figures-2-lesson"><h3>Figure size and font size for journals</h3><p>Bring the same figure to one journal column, 89 mm wide, and make the labels and lines work at that size. Check document confirms the result.</p>
+<video id="figures-2" controls playsinline preload="none" poster="images/figures-2.webp" aria-label="Figure size and font size for journals"><source src="local-media/figures-2.mp4" type="video/mp4"><track kind="captions" src="local-media/figures-2.vtt" srclang="en" label="English"><a href="local-media/figures-2.mp4">Open the video</a></video>
+<div class="lesson-links"><details><summary>Chapters <span>6:23</span></summary><ol data-chapters="figures-2"><li><button type="button" data-time="0"><time>0:00</time> What you&#x27;ll do</button></li>
+<li><button type="button" data-time="30"><time>0:30</time> Open the project from last time</button></li>
+<li><button type="button" data-time="59"><time>0:59</time> Resize the figure to one column</button></li>
+<li><button type="button" data-time="86"><time>1:26</time> Make the page match</button></li>
+<li><button type="button" data-time="102"><time>1:42</time> See it at its real size</button></li>
+<li><button type="button" data-time="124"><time>2:04</time> Find the small labels with Check document</button></li>
+<li><button type="button" data-time="169"><time>2:49</time> Put the labels back in place</button></li>
+<li><button type="button" data-time="226"><time>3:46</time> Lengthen the legend samples</button></li>
+<li><button type="button" data-time="253"><time>4:13</time> Set line weights for the real size</button></li>
+<li><button type="button" data-time="315"><time>5:15</time> Check again</button></li>
+<li><button type="button" data-time="337"><time>5:37</time> Save under a new name</button></li>
+<li><button type="button" data-time="352"><time>5:52</time> Recap</button></li></ol></details><a href="local-media/figures-2-practice.zip" download>Practice files <small>ZIP</small></a></div>
+</article></div>
+<p class="lesson-group">Posters</p>
+<div class="lesson-grid">
+<article id="posters-1-lesson"><h3>How to start a scientific poster</h3><p>Set up a 63 × 42 inch board before anything goes on it: margins, three columns, a title strip and section headings, all placed by number.</p>
+<video id="posters-1" controls playsinline preload="none" poster="images/posters-1.webp" aria-label="How to start a scientific poster"><source src="local-media/posters-1.mp4" type="video/mp4"><track kind="captions" src="local-media/posters-1.vtt" srclang="en" label="English"><a href="local-media/posters-1.mp4">Open the video</a></video>
+<div class="lesson-links"><details><summary>Chapters <span>5:51</span></summary><ol data-chapters="posters-1"><li><button type="button" data-time="0"><time>0:00</time> What you&#x27;ll do</button></li>
+<li><button type="button" data-time="29"><time>0:29</time> A new board at the right size</button></li>
+<li><button type="button" data-time="53"><time>0:53</time> Margins and columns</button></li>
+<li><button type="button" data-time="85"><time>1:25</time> Unequal columns and a title line</button></li>
+<li><button type="button" data-time="122"><time>2:02</time> The title strip</button></li>
+<li><button type="button" data-time="153"><time>2:33</time> Title text inside the strip</button></li>
+<li><button type="button" data-time="193"><time>3:13</time> Authors</button></li>
+<li><button type="button" data-time="222"><time>3:42</time> A section heading</button></li>
+<li><button type="button" data-time="267"><time>4:27</time> Copy the heading to the other columns</button></li>
+<li><button type="button" data-time="312"><time>5:12</time> Check the board</button></li>
+<li><button type="button" data-time="326"><time>5:26</time> Save</button></li>
+<li><button type="button" data-time="336"><time>5:36</time> What&#x27;s next</button></li></ol></details><a href="local-media/posters-1-practice.zip" download>Practice files <small>ZIP</small></a></div>
+</article>
+<article id="posters-2-lesson"><h3>Paper figures on a poster, and final checks</h3><p>Place a figure from a paper, scale it to a column and crop it to the panels you need. Then run the final checks and export a PDF for the printer.</p>
+<video id="posters-2" controls playsinline preload="none" poster="images/posters-2.webp" aria-label="Paper figures on a poster, and final checks"><source src="local-media/posters-2.mp4" type="video/mp4"><track kind="captions" src="local-media/posters-2.vtt" srclang="en" label="English"><a href="local-media/posters-2.mp4">Open the video</a></video>
+<div class="lesson-links"><details><summary>Chapters <span>3:57</span></summary><ol data-chapters="posters-2"><li><button type="button" data-time="0"><time>0:00</time> What you&#x27;ll do</button></li>
+<li><button type="button" data-time="32"><time>0:32</time> Open the board</button></li>
+<li><button type="button" data-time="41"><time>0:41</time> Place the paper figure</button></li>
+<li><button type="button" data-time="62"><time>1:02</time> Scale it to the column</button></li>
+<li><button type="button" data-time="82"><time>1:22</time> Crop to two panels</button></li>
+<li><button type="button" data-time="116"><time>1:56</time> The crop can be undone</button></li>
+<li><button type="button" data-time="128"><time>2:08</time> Final checks with Check document</button></li>
+<li><button type="button" data-time="179"><time>2:59</time> Save under a new name</button></li>
+<li><button type="button" data-time="200"><time>3:20</time> Export a print PDF</button></li>
+<li><button type="button" data-time="223"><time>3:43</time> Wrap-up</button></li></ol></details><a href="local-media/posters-2-practice.zip" download>Practice files <small>ZIP</small></a></div>
+</article></div>
+<details class="tutorial-credits"><summary>Tutorial credits</summary>
+<p>The poster in the tutorials is a draft, used to show the tool. The figures and the poster are based on <a href="https://www.biorxiv.org/content/10.64898/2026.06.03.729998v2" lang="en">Appellian Neural Networks</a> (Bahdasariants et al.).</p>
+<p>The tutorials use an excerpt from <a href="https://chriszabriskie.com/cylinders/" lang="en">Cylinder Five</a> by Chris Zabriskie, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The narration was generated with Breeze TTS 2.</p></details></section>
+<section id="download" class="download"><div class="wrap install"><div><img class="app-icon" src="images/mac-icon.svg" width="66" height="66" alt=""><h2>Gourgen for Mac</h2><p>Version 0.1.0 preview · Apple silicon · macOS 27 or later</p></div><div><a class="button ruby" href="local-media/Gourgen-0.1.0-macos-arm64-preview.zip" download>Download the Mac preview</a><p>Double-click the ZIP, then drag Gourgen into your Applications folder.</p><p class="first-open">This preview is not notarized by Apple, so macOS blocks it the first time you open it. Open System Settings, go to Privacy &amp; Security, scroll down to Security and click <b>Open Anyway</b>. You only need to do this once.</p></div></div></section>
+</main>
+<footer class="wrap foot"><span>Gourgen</span><span class="maker">Made by Serhii Bahdasariants</span><nav class="social" aria-label="Find the author"><a href="https://www.linkedin.com/in/serhii-bahdasariants/" rel="me noopener">LinkedIn</a><a href="https://x.com/neurovchenyy" rel="me noopener">X</a><a href="https://bsky.app/profile/neurovchenyy.bsky.social" rel="me noopener">Bluesky</a></nav><a href="https://github.com/SerhiiBahdas/Gourgen/releases/download/v0.1.0/Gourgen-0.1.0-source.tar.gz">Download source code</a><a href="local-media/SHA256SUMS.txt" download>Download checksums (SHA-256)</a></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="dialog-head"><strong id="viewer-title">Gourgen</strong><button type="button" id="close-view">Close</button></div><img id="large-img" alt=""></dialog>
+</body></html>

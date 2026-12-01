@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {angleFromVertical,angleDelta,guideIndex,snapDrawingPoint,moveWithGuides,resizeWithGuides,excludeGuideObjects} from '../src/drawing-guides.mjs';
+import {angleFromVertical,angleDelta,guideIndex,snapDrawingPoint,moveWithGuides,resizeWithGuides,excludeGuideObjects,lineEndAt,lineEndCursor} from '../src/drawing-guides.mjs';
 test('stretching a right edge snaps to another object without moving the opposite edge',()=>{
   const box={x:20,y:30,width:80,height:40},index=guideIndex([{id:'other',box:{x:200,y:60,width:30,height:40}}]);
   const result=resizeWithGuides(box,'e',{x:98,y:1},{index,tolerance:4});
@@ -43,4 +43,27 @@ test('moving a selection snaps its edges and centers along enabled axes',()=>{
   assert.deepEqual(moved.offset,{x:17,y:15});
   assert.deepEqual(moved.guides.map(g=>g.axis),['x','y']);
   assert.deepEqual(moveWithGuides(box,{x:14,y:0},{index,tolerance:4,axes:['x']}).offset,{x:17,y:0});
+});
+test('a press near either end of a line takes that end, and the middle moves the line',()=>{
+  const start={x:10,y:20},end={x:110,y:20};
+  assert.equal(lineEndAt(start,end,{x:13,y:21}),0);
+  assert.equal(lineEndAt(start,end,{x:105,y:19}),1);
+  assert.equal(lineEndAt(start,end,{x:60,y:20}),null);
+  assert.equal(lineEndAt(start,end,{x:19,y:20}),null);
+  // A wide stroke is still taken by its end when the press is off the center line.
+  assert.equal(lineEndAt(start,end,{x:108,y:32}),1);
+  // The reach follows the zoom, and on a short line each end keeps a third.
+  assert.equal(lineEndAt(start,end,{x:19,y:20},10),0);
+  assert.equal(lineEndAt({x:0,y:0},{x:0,y:9},{x:0,y:4}),null);
+  assert.equal(lineEndAt({x:0,y:0},{x:0,y:9},{x:0,y:2.5}),0);
+  assert.equal(lineEndAt({x:0,y:0},{x:0,y:9},{x:0,y:7}),1);
+  assert.equal(lineEndAt(start,start,start),null);
+});
+test('the cursor over a line end lies along the line',()=>{
+  assert.equal(lineEndCursor({x:0,y:0},{x:50,y:2}),'ew-resize');
+  assert.equal(lineEndCursor({x:50,y:2},{x:0,y:0}),'ew-resize');
+  assert.equal(lineEndCursor({x:0,y:0},{x:1,y:-40}),'ns-resize');
+  // Screen y grows downward: a line falling to the right runs from north-west to south-east.
+  assert.equal(lineEndCursor({x:0,y:0},{x:30,y:30}),'nwse-resize');
+  assert.equal(lineEndCursor({x:0,y:30},{x:30,y:0}),'nesw-resize');
 });

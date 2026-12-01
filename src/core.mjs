@@ -62,6 +62,15 @@ export function editableText(value='',alternatives={}) {
   for(const [glyph,replacement] of Object.entries(alternatives))if(glyph.length===1&&glyph.charCodeAt(0)>=0xe000&&glyph.charCodeAt(0)<=0xf8ff&&typeof replacement==='string'&&replacement.length<=16)text=text.replaceAll(glyph,replacement);
   return text;
 }
+// The file name a project is offered under when it is saved.
+export const projectFileName = name => (name+'.gourgen').split('/').pop();
+// A project keeps its own name unless its file was saved or renamed as something
+// else. Then the document is named after the file, as the Finder shows it.
+export function projectName(name, filename='') {
+  if (!filename || filename===projectFileName(name)) return name;
+  const stem=filename.replace(/\.(gourgen|json)$/i,'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,120);
+  return stem || name;
+}
 export function colorKey(value='') {
   const v=value.trim().toLowerCase();
   if (/^#[0-9a-f]{3}$/.test(v)) return '#'+[...v.slice(1)].map(c=>c+c).join('');

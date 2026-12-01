@@ -21,21 +21,12 @@ The first public installer is pending Developer ID signing and Apple notarizatio
 
 Gourgen processes documents on your Mac. It keeps a local recovery draft while you edit. Imported PDFs preserve editable text where possible. Check labels and symbols after import, especially if the source PDF uses subset fonts.
 
-## Two-minute videos
+## Tutorials
 
-| Video | Watch |
-| --- | --- |
-| Meet Gourgen, a Free Mac App for Scientific Figures and Posters | Coming soon |
-| How to Make a Scientific Figure from Scratch | Coming soon |
-| How to Build a Scientific Poster from a Blank Page | Coming soon |
-| How to Edit Text and Labels in a PDF Figure | Coming soon |
-| How to Match Fonts and Line Weights Across Figure Panels | Coming soon |
-| How to Align Figure Panels and Set Exact Gaps | Coming soon |
-| How to Replace a Plot Without Redoing Your Figure | Coming soon |
-| How to Draw Scientific Diagrams with Shapes, Arrows, and Curves | Coming soon |
-| How to Crop the Artboard to Fit Your Figure | Coming soon |
-| How to Export a Figure as PDF or Transparent TIFF | Coming soon |
-| How to Check Figure Size, Fonts, and Resolution Before Submission | Coming soon |
+| Video | What you can try | Watch |
+| --- | --- | --- |
+| Editing figures with Gourgen | Assemble four notebook plots, fix their labels and replace one plot after layout. | Coming soon |
+| Making posters with Gourgen | Build a conference poster from paper figures and check the PDF at print size. | Coming soon |
 
 ## Build from source
 

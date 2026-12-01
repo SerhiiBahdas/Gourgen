@@ -10,7 +10,7 @@ import {positionedFrame,positionedText} from './pdf-text.mjs';
 import * as O from './object-text.mjs';
 import * as T from './text-cursor.mjs';
 import {RecoveryScheduler} from './recovery.mjs';
-import {angleFromVertical,angleDelta,guideIndex,snapDrawingPoint,moveWithGuides,resizeWithGuides,excludeGuideObjects} from './drawing-guides.mjs';
+import {angleFromVertical,angleDelta,guideIndex,snapDrawingPoint,moveWithGuides,resizeWithGuides,excludeGuideObjects,lineEndAt,lineEndCursor} from './drawing-guides.mjs';
 import {OutlineTargets,vectorContour} from './outline-targets.mjs';
 import {editablePath,writePath} from './path-editor.mjs';
 import {joinPaths,movePathPoint,openPath,removePathPoint,transformPath} from './path-points.mjs';
@@ -71,7 +71,7 @@ $('#brush-color').onchange=event=>{paletteTarget='stroke';applyColor(event.targe
 $('#brush-width').onchange=event=>{const value=+event.target.value;if(Number.isFinite(value)&&value>0&&value<=1000)brushWidth=value;};
 function status(message){$('#status-message').textContent=message;}
 function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,5200);status(message);}
-function setBusy(value,title='Working locally…'){$('#busy').hidden=!value;$('#busy-title').textContent=title;}
+function setBusy(value,title='Working locally…'){restHover();$('#busy').hidden=!value;$('#busy-title').textContent=title;}
 const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 async function busy(title,fn){setBusy(true,title);await nextPaint();try{return await fn();}catch(error){toast(error.message);console.error(error);return null;}finally{setBusy(false);}}
 async function api(path,body,type='application/json',extra={}){
@@ -80,10 +80,10 @@ async function api(path,body,type='application/json',extra={}){
 }
 async function showDialog(title,html,confirm='Continue',setup=null){
   const dialog=$('#dialog');$('#dialog-title').textContent=title;$('#dialog-content').innerHTML=html;$('#dialog-submit').textContent=confirm;
-  if(setup)setup($('#dialog-content'));dialog.returnValue='';dialog.showModal();
+  if(setup)setup($('#dialog-content'));dialog.returnValue='';restHover();dialog.showModal();
   const field=$('#dialog-content').querySelector('input:not([type="color"]):not([type="checkbox"]),textarea,select');
   if(field){field.focus({preventScroll:true});if(field.localName==='input'&&['text','number'].includes(field.type))field.select();}
-  return new Promise(resolve=>dialog.addEventListener('close',()=>resolve(dialog.returnValue==='confirm'?Object.fromEntries(new FormData(dialog.querySelector('form'))):null),{once:true}));
+  return new Promise(resolve=>dialog.addEventListener('close',()=>{restHover();resolve(dialog.returnValue==='confirm'?Object.fromEntries(new FormData(dialog.querySelector('form'))):null);},{once:true}));
 }
 for(const button of $$('[data-dialog-cancel]'))button.onclick=()=>$('#dialog').close('cancel');
 function tool(id){
@@ -95,7 +95,7 @@ function tool(id){
   $('#arrow-options').hidden=id!=='arrow';
   $('#brush-options').hidden=id!=='pencil';
   if(['line','arrow','polyline','pencil'].includes(id)){paletteTarget='stroke';if(id==='pencil'&&defaultPaint.stroke==='none')defaultPaint.stroke='#34383d';renderPalette();}
-  $('#tool-hint').textContent=({select:'Click to select. Shift-click to add. Drag empty space to select a region.',points:'Select a path to edit its points. Shift-click to add a second path.',hand:'Drag to pan. Hold Space to pan from any tool.',text:'Click a shape to write inside it, or a line to write along it. Drag empty space for a text box.',arrow:'Drag to draw an arrow.',pencil:'Drag to paint with the stroke color. Click for a dot.',polyline:'Click to add points. Enter or double-click to finish. Shift-Enter closes the shape.',eyedropper:'Eyedropper · Click a color in the poster to apply it to the active Fill or Stroke.'})[id]||'Drag to draw. Hold Shift to constrain proportions.';
+  $('#tool-hint').textContent=({select:'Click to select. Shift-click to add. Drag empty space to select a region, or the end of a line to move that end.',points:'Select a path to edit its points. Shift-click to add a second path.',hand:'Drag to pan. Hold Space to pan from any tool.',text:'Click a shape to write inside it, or a line to write along it. Drag empty space for a text box.',arrow:'Drag to draw an arrow.',pencil:'Drag to paint with the stroke color. Click for a dot.',polyline:'Click to add points. Enter or double-click to finish. Shift-Enter closes the shape.',eyedropper:'Eyedropper · Click a color in the poster to apply it to the active Fill or Stroke.'})[id]||'Drag to draw. Hold Shift to constrain proportions.';
 }
 function activateTool(id){
   if(pageResize)finishPageResize(false);
@@ -141,7 +141,7 @@ function readGuides(root){
   const positions=axis=>Array.isArray(saved?.[axis])?saved[axis].filter(Number.isFinite):[];
   return {x:positions('x'),y:positions('y')};
 }
-function changed(){dirty=true;sampleCache=null;drawingGuideIndex=null;clearHover();refreshObjectTexts();selection=selection.filter(el=>art.contains(el));guides=readGuides(art);reindex();updateDocumentUI();renderSelection();renderList();renderGuides();renderPalette();scheduleRecovery();}
+function changed(){dirty=true;sampleCache=null;drawingGuideIndex=null;restHover();refreshObjectTexts();selection=selection.filter(el=>art.contains(el));guides=readGuides(art);reindex();updateDocumentUI();renderSelection();renderList();renderGuides();renderPalette();scheduleRecovery();}
 function reindex(){S.indexObjects(art);all=S.objects(art,deep);}
 function setSelection(elements){
   if(pageResize&&elements.length)return;
@@ -151,6 +151,9 @@ function setSelection(elements){
   selection=unique.filter(el=>!unique.some(other=>other!==el&&other.contains(el)));renderSelection();renderList();renderPalette();
 }
 const selectionBox=()=>C.union(selection.map(el=>S.objectBounds(el,art)));
+// What a transform is written to: the object, or the clipping wrapper that moves with it.
+const moveTargets=(elements=selection)=>S.transformTargets(elements,art);
+const moveTarget=element=>moveTargets([element])[0];
 function objectContour(el,className){
   const clone=vectorContour(el);
   if(clone){
@@ -177,8 +180,33 @@ function textAtPointer(event){
   return null;
 }
 function clearHover(){const layer=$('#hover-overlay');if(hovered||layer.firstChild){hovered=null;layer.replaceChildren();}}
+// The hover outline answers pointer movement only. An edit, a dialog or a
+// native sheet changes what lies under a pointer that is at rest, and the
+// browser then reports that pointer again where it lies. The outline waits
+// until the pointer has moved away from that spot.
+let hoverWaits=false,hoverRest=null;
+function restHover(){clearHover();hoverWaits=true;hoverRest=null;}
+// The straight line that a press on this object would reshape, with its ends on the page.
+function lineEndUnderPointer(event,hit){
+  if(currentTool!=='select'||spaceDown||event.shiftKey||!hit||selection.length>1&&selection.includes(hit))return null;
+  const element=hit.matches('g[data-shape-text]')?O.selectedShape(hit):hit;
+  const segments=['line','path','polyline'].includes(element?.localName)?editablePath(element,art):null;
+  if(segments?.length!==2||segments[1].type!=='L')return null;
+  const matrix=S.relativeMatrix(element,art),ends=segments.map(segment=>C.point(matrix,segment.end));
+  const index=lineEndAt(ends[0],ends[1],canvasPoint(event),8/camera.zoom);
+  return index===null?null:{element,segments,matrix,ends,index};
+}
+let lineEndHover=false;
 function updateHover(event){
+  if(hoverWaits){
+    hoverRest??={x:event.clientX,y:event.clientY};
+    if(Math.hypot(event.clientX-hoverRest.x,event.clientY-hoverRest.y)<3)return;
+    hoverWaits=false;
+  }
   const el=currentTool==='select'&&!spaceDown?pickObject(event):null;
+  const end=lineEndUnderPointer(event,el);
+  if(end){lineEndHover=true;host.style.cursor=lineEndCursor(...end.ends);}
+  else if(lineEndHover){lineEndHover=false;if(!spaceDown)host.style.cursor=toolCursor();}
   if(el===hovered)return;clearHover();
   if(el&&!selection.includes(el)){hovered=el;$('#hover-overlay').append(objectContour(el,'hover-contour'));}
 }
@@ -560,7 +588,7 @@ async function adopt(root,{name='Untitled poster',assets=[],info=null,modified=f
   if(!root.hasAttribute('data-profile'))root.setAttribute('data-profile',box[2]<=600&&box[3]<=900?'journal':'poster');
   if(!root.hasAttribute('data-unit'))root.setAttribute('data-unit',root.getAttribute('data-profile')==='journal'?'mm':'pt');
   if(!root.querySelector('[data-page-background]'))root.prepend(S.svgElement('rect',{x:0,y:0,width:box[2],height:box[3],fill:'#fff','data-page-background':'true'}));
-  art.replaceWith(root);art=root;selection=[];fonts=assets;importedInfo=info;dirty=modified;guides=readGuides(root);
+  art.replaceWith(root);art=root;selection=[];fonts=assets;importedInfo=info;dirty=modified;projectOnDisk=false;guides=readGuides(root);
   outlineTargets.attach(art);
   sampleCache=null;brushWidth=null;reindex();await loadFonts(fonts);refreshObjectTexts();history=new S.DOMHistory(art,changed);updateFonts();updateDocumentUI();renderList();renderPalette();fit();$('#match-result').textContent='Hidden and locked elements are excluded. Combine filters to narrow the selection.';status('Ready · '+all.length.toLocaleString()+' editable objects'+(fontLoadFailures.length?' · '+fontLoadFailures.length+' embedded fonts unavailable':''));
   if(modified)scheduleRecovery();
@@ -618,7 +646,9 @@ async function clearRecovery(){
   if(nativeMethod('clear_recovery')){await window.pywebview.api.clear_recovery();return;}
   recoveryDB||=await openRecovery();await new Promise((resolve,reject)=>{const tx=recoveryDB.transaction('documents','readwrite');tx.objectStore('documents').delete('recovery');tx.oncomplete=resolve;tx.onerror=reject;});
 }
-const recovery=new RecoveryScheduler({snapshot:project,write:writeRecovery,clear:clearRecovery,onStatus:state=>$('#autosave-status').textContent=({pending:'Recovery pending…',saved:'Recovery saved locally',error:'Recovery unavailable — save project',cleared:'Project saved'})[state]});
+// Whether this document is a project file on disk. An opened PDF or SVG is not one until it is saved.
+let projectOnDisk=false;
+const recovery=new RecoveryScheduler({snapshot:project,write:writeRecovery,clear:clearRecovery,onStatus:state=>$('#autosave-status').textContent=({pending:'Recovery pending…',saved:'Recovery saved locally',error:'Recovery unavailable — save project',cleared:projectOnDisk?'Project saved':'Recovery ready'})[state]});
 function scheduleRecovery(){if(dirty)recovery.changed();else recovery.clear().catch(()=>{});}
 async function readRecovery(){try{if(window.pywebview?.api){const source=await window.pywebview.api.read_recovery();return source?JSON.parse(source):null;}recoveryDB||=await openRecovery();return await new Promise(resolve=>{const req=recoveryDB.transaction('documents').objectStore('documents').get('recovery');req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);});}catch{return null;}}
 function bytesToBase64(bytes){
@@ -636,7 +666,8 @@ function checkProjectSize(bytes){
 }
 async function download(name,data,mime='application/octet-stream',isBase64=false){
   const base64=isBase64?data:bytesToBase64(typeof data==='string'?new TextEncoder().encode(data):data);
-  if(window.pywebview?.api){const result=await window.pywebview.api.save_file(name,base64);if(result.saved)toast('Saved '+result.name);return result.saved;}
+  // The native Save dialog reports the name the file was given.
+  if(window.pywebview?.api){const result=await window.pywebview.api.save_file(name,base64);if(result.saved)toast('Saved '+result.name);return result.saved?result.name:false;}
   const bytes=bytesFromBase64(base64);const url=URL.createObjectURL(new Blob([bytes],{type:mime}));const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Downloaded '+name);return true;
 }
 let projectSave=null,closePending=false;
@@ -648,9 +679,15 @@ async function saveProject(){
       const data=new TextEncoder().encode(JSON.stringify(project()));
       checkProjectSize(data.length);
       await recovery.flush().catch(()=>{});
-      return download(d.name+'.gourgen',data,'application/json');
+      return download(C.projectFileName(d.name),data,'application/json');
     });
-    if(ok){dirty=false;updateDocumentUI();await recovery.clear();}return !!ok;
+    if(ok){
+      // Saved under another name, the document takes that name, and with it the title and the export default.
+      const name=typeof ok==='string'?C.projectName(d.name,ok):d.name;
+      if(name!==d.name)art.setAttribute('data-name',name);
+      dirty=false;projectOnDisk=true;updateDocumentUI();await recovery.clear();
+    }
+    return !!ok;
   })();
   try{return await projectSave;}finally{projectSave=null;}
 }
@@ -734,7 +771,7 @@ async function importFile(file,place=false,replace=null){
       checkProjectSize(file.size);
       const data=JSON.parse(await file.text());if(data.format!=='gourgen'||data.version!==1)throw new Error('This is not a supported Gourgen project.');
       if(!Array.isArray(data.fonts)||data.fonts.some(f=>typeof f.name!=='string'||typeof f.data!=='string'))throw new Error('The project font data is invalid.');
-      root=S.sanitizeSVG(data.svg);assets=data.fonts;info=data.sourceInfo;await adopt(root,{name:data.name,assets,info,modified:false});await recovery.clear();toast('Project opened.');return;
+      root=S.sanitizeSVG(data.svg);assets=data.fonts;info=data.sourceInfo;await adopt(root,{name:C.projectName(String(data.name||name),file.name),assets,info,modified:false});projectOnDisk=true;await recovery.clear();toast('Project opened.');return;
     }else if(svg){const source=await file.text();assets=S.embeddedSVGFonts(source);root=S.normalizeSVGPage(S.sanitizeSVG(source));}
     else if(/^image\/(png|jpeg|webp)$/.test(file.type)||/\.(png|jpe?g|webp)$/i.test(file.name)){
       const {data,image}=await decodeImage(file);root=S.svgElement('svg',{width:image.naturalWidth,height:image.naturalHeight,viewBox:`0 0 ${image.naturalWidth} ${image.naturalHeight}`});
@@ -763,7 +800,12 @@ async function importFile(file,place=false,replace=null){
         group.append(root);history.run('Place figure',()=>art.append(group));setSelection([group]);toast('Figure placed. Use Inside groups to edit individual elements.');
       }
       updateFonts();
-    }else{await adopt(root,{name,assets,info,modified:true});scheduleRecovery();toast(info?`PDF opened: ${info.stats.textSpans} text runs. Verify font appearance before printing.`:'SVG opened.');}
+    }else{
+      // Opening a file changes nothing in it. The first edit marks the document unsaved.
+      await adopt(root,{name,assets,info,modified:false});scheduleRecovery();
+      const substituted=Object.entries(info?.stats.substitutedFonts||{}).map(([font,substitute])=>`${font} is set in ${substitute}`);
+      toast(!info?'SVG opened.':`PDF opened: ${info.stats.textSpans} text runs. `+(substituted.length?`The PDF does not carry every font as editable text: ${substituted.join(', ')}.`:'Verify font appearance before printing.'));
+    }
   });
 }
 const hrefAttributes=new Set(['href','data-text-shape','data-text-path','data-shape-text']);
@@ -963,7 +1005,7 @@ function changeGeometry(key,value){
     matrix=C.around(b.x,b.y,C.scale(sx,sy));
   }
   const appearance=['width','height'].includes(key)?captureAppearance(selection,!$('#scale-appearance').checked):null;
-  history.run('Change '+key,()=>{selection.forEach(el=>S.applyWorldMatrix(el,matrix,art));if(appearance){markAppearanceMode(selection,!$('#scale-appearance').checked);restoreAppearance(appearance,matrix);}});
+  history.run('Change '+key,()=>{moveTargets().forEach(el=>S.applyWorldMatrix(el,matrix,art));if(appearance){markAppearanceMode(selection,!$('#scale-appearance').checked);restoreAppearance(appearance,matrix);}});
 }
 function markAppearanceMode(elements,preserve){for(const el of new Set(elements.flatMap(el=>[el,...el.querySelectorAll('[data-placed-figure]')]))){if(el.hasAttribute('data-placed-figure'))el.setAttribute('data-preserve-appearance',String(preserve));}}
 function captureAppearance(elements,preserveText=true){
@@ -998,7 +1040,7 @@ function align(mode){
   const offsets=C.alignmentOffsets(boxes,mode,reference);
   history.run('Align '+mode,()=>selection.forEach((el,i)=>{
     const {x,y}=offsets[i];
-    if(Math.abs(x)>1e-6||Math.abs(y)>1e-6)S.applyWorldMatrix(el,C.translate(x,y),art);
+    if(Math.abs(x)>1e-6||Math.abs(y)>1e-6)S.applyWorldMatrix(moveTarget(el),C.translate(x,y),art);
   }));
 }
 function distribute(axis){
@@ -1012,7 +1054,7 @@ function distribute(axis){
     C.distributionOffsets(boxes,axis,{page,alignToPage:alignReference.value==='page'});
   history.run(fixed?'Set exact spacing':'Distribute objects',()=>selection.forEach((el,i)=>{
     const {x,y}=offsets[i];
-    if(Math.abs(x)>1e-6||Math.abs(y)>1e-6)S.applyWorldMatrix(el,C.translate(x,y),art);
+    if(Math.abs(x)>1e-6||Math.abs(y)>1e-6)S.applyWorldMatrix(moveTarget(el),C.translate(x,y),art);
   }));
   if(fixed)status(`Objects spaced ${spacingField.value} ${readDocument().unit} apart.`);
 }
@@ -1077,7 +1119,7 @@ async function arrangePanels(){
   const result=await showDialog('Arrange panels',`<div class="dialog-fields"><p>Arrange ${selection.length} selected panels into equal cells. Each panel keeps its size.</p><div class="field-row"><label>Columns<input name="columns" type="number" min="1" max="${selection.length}" value="${Math.min(2,selection.length)}" step="1" required></label><label>Units<select name="unit">${[['mm','mm'],['pt','pt'],['in','in']].map(([value,label])=>`<option value="${value}" ${unit===value?'selected':''}>${label}</option>`).join('')}</select></label></div><div class="field-row"><label>Horizontal gap<input name="gapX" type="number" min="0" value="${gap}" step="any" required></label><label>Vertical gap<input name="gapY" type="number" min="0" value="${gap}" step="any" required></label></div><label>Order<select name="order"><option value="reading">Reading order · rows from left to right</option><option value="selection">Selection order</option></select></label><label>Align within cells<select name="alignment"><option value="left">Top-left</option><option value="center">Center</option></select></label></div>`,'Arrange');
   if(!result)return;
   const panels=orderedPanels(result.order),offsets=gridOffsets(panels.map(panel=>panel.box),+result.columns,C.toPoints(+result.gapX,result.unit),C.toPoints(+result.gapY,result.unit),result.alignment==='center');
-  history.run('Arrange panel grid',()=>panels.forEach(({el},index)=>S.applyWorldMatrix(el,C.translate(offsets[index].x,offsets[index].y),art)));
+  history.run('Arrange panel grid',()=>panels.forEach(({el},index)=>S.applyWorldMatrix(moveTarget(el),C.translate(offsets[index].x,offsets[index].y),art)));
   fit(selectionBox());toast('Panels arranged with '+result.gapX+' '+result.unit+' horizontal and '+result.gapY+' '+result.unit+' vertical cell gaps.');
 }
 function groupSelection(clip=false){
@@ -1647,7 +1689,8 @@ async function newDocument(edit=false){
   }else{
     const root=S.svgElement('svg',{viewBox,width,height,'data-unit':result.unit,'data-profile':result.profile});
     root.append(S.svgElement('rect',{width,height,fill:result.background,'data-page-background':'true'}));
-    await adopt(root,{name:result.name,modified:true});
+    // A new page holds nothing to lose until something is drawn on it.
+    await adopt(root,{name:result.name,modified:false});scheduleRecovery();
   }
 }
 async function editGuides(){
@@ -1763,7 +1806,22 @@ document.addEventListener('click',event=>{
   const match=event.target.closest('[data-match]');if(match)selectSame(match.dataset.match);
   if(!event.target.closest('.menu'))for(const menu of $$('.menu[open]'))menu.open=false;
 });
-for(const input of $$('[data-prop]'))input.addEventListener('change',()=>applyProperty(input.dataset.prop,input.value));
+for(const input of $$('[data-prop]')){
+  input.addEventListener('change',()=>applyProperty(input.dataset.prop,input.value));
+  if(input.localName!=='input')continue;
+  // An open suggestion list consumes Return, so the field never reports its
+  // change. Leaving the field commits what was typed. A suggestion chosen with
+  // Return arrives from the list a moment after the key, and commits itself:
+  // waiting for it keeps the half-typed name from being applied first.
+  input.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||event.isComposing)return;
+    setTimeout(()=>{
+      if(document.activeElement!==input)return;
+      input.blur();
+      (textEdit?$('#text-editor'):host).focus({preventScroll:true});
+    },input.list?150:0);
+  });
+}
 let opacityEditing=false;
 $('#opacity-slider').oninput=event=>{
   if(!selection.length)return;
@@ -1775,7 +1833,7 @@ $('#opacity-slider').oninput=event=>{
 $('#opacity-slider').onchange=$('#opacity-slider').onblur=()=>{if(opacityEditing){opacityEditing=false;history.commit();}};
 for(const input of $$('[data-geometry]'))input.addEventListener('change',()=>changeGeometry(input.dataset.geometry,input.value));
 $('#fill-color').addEventListener('change',e=>applyProperty('fill',e.target.value));$('#stroke-color').addEventListener('change',e=>applyProperty('stroke',e.target.value));
-$('#rotate-value').addEventListener('change',e=>{if(!e.target.value.trim()||!Number.isFinite(+e.target.value))return;const target=+e.target.value,objects=selection.map(el=>({el,box:S.objectBounds(el,art),delta:angleDelta(objectAngle(el),target)}));history.run('Set angle from vertical',()=>objects.forEach(({el,box,delta})=>S.applyWorldMatrix(el,C.around(box.x+box.width/2,box.y+box.height/2,C.rotate(delta)),art)));});
+$('#rotate-value').addEventListener('change',e=>{if(!e.target.value.trim()||!Number.isFinite(+e.target.value))return;const target=+e.target.value,objects=selection.map(el=>({el,box:S.objectBounds(el,art),delta:angleDelta(objectAngle(el),target)}));history.run('Set angle from vertical',()=>objects.forEach(({el,box,delta})=>S.applyWorldMatrix(moveTarget(el),C.around(box.x+box.width/2,box.y+box.height/2,C.rotate(delta)),art)));});
 $('#object-name').addEventListener('change',e=>{if(selection.length===1)history.run('Rename object',()=>selection[0].setAttribute('data-name',e.target.value));});
 $('#line-spacing').addEventListener('change',event=>{if(textEdit){$('#text-live-spacing').value=event.target.value;refreshTextPreview();}else history.run('Change line spacing',()=>selection.map(O.attachedText).filter(Boolean).forEach(el=>setTextContent(el,textSource(el),+el.getAttribute('data-wrap-width')||0,+event.target.value||1.25)));});
 $('#object-search').addEventListener('input',()=>{shownObjects=100;renderList();});
@@ -1801,7 +1859,7 @@ host.addEventListener('drop',async event=>{
   if(pageResize){toast('Apply or cancel artboard resizing first.');return;}
   for(const file of event.dataTransfer.files)await importFile(file,!/\.(gourgen|json)$/i.test(file.name));
 });
-function transformStart(){return selection.map(el=>{const parent=el.parentElement===art?[1,0,0,1,0,0]:S.relativeMatrix(el.parentElement,art);return {el,parent,inverseParent:C.inverse(parent),original:C.matrixArray(el.transform.baseVal.consolidate()?.matrix||new DOMMatrix())};});}
+function transformStart(){return moveTargets().map(el=>{const parent=el.parentElement===art?[1,0,0,1,0,0]:S.relativeMatrix(el.parentElement,art);return {el,parent,inverseParent:C.inverse(parent),original:C.matrixArray(el.transform.baseVal.consolidate()?.matrix||new DOMMatrix())};});}
 function transformGesture(objects,world){for(const object of objects)object.el.setAttribute('transform',C.matrixString(C.multiply(object.inverseParent,C.multiply(world,C.multiply(object.parent,object.original)))));}
 function updatePointPath(element,segments,options){
   const updated=writePath(element,segments,art,options);
@@ -1932,7 +1990,14 @@ host.addEventListener('pointerdown',event=>{
   }
   else if(currentTool==='select'){
     const hit=selectionHit;
-    if(hit&&S.isEditable(hit)){
+    const end=hit&&S.isEditable(hit)?lineEndUnderPointer(event,hit):null;
+    if(end){
+      if(!selection.includes(hit))setSelection([hit]);
+      history.begin('Move line end');
+      const fixed=end.ends[1-end.index],moving=end.ends[end.index],length=Math.hypot(moving.x-fixed.x,moving.y-fixed.y);
+      gesture={kind:'line-end',start:canvasPoint(event),original:end.element,element:end.element,segments:end.segments,index:end.index,
+        inverse:C.inverse(end.matrix),fixed,direction:{x:(moving.x-fixed.x)/length,y:(moving.y-fixed.y)/length},moved:false};
+    }else if(hit&&S.isEditable(hit)){
       const toggleOnClick=event.shiftKey&&selection.includes(hit)?hit:null;
       if(!selection.includes(hit))setSelection(event.shiftKey?[...selection,hit]:[hit]);
       history.begin('Move selection');gesture={kind:'move',start:canvasPoint(event),bounds:selectionBox(),objects:transformStart(),moved:false,toggleOnClick};
@@ -1967,6 +2032,26 @@ function movePointer(event){
     const moveY=event.shiftKey&&Math.abs(dy)<=Math.abs(dx)?0:dy;
     const target=C.point(g.inverse,{x:g.worldPoint.x+moveX,y:g.worldPoint.y+moveY});
     g.element=updatePointPath(g.element,movePathPoint(g.segments,g.index,g.key,target));
+    renderSelection(true);return;
+  }
+  if(gesture.kind==='line-end'){
+    const g=gesture,raw=canvasPoint(event);let p=canvasPoint(event,snap);
+    if(!g.moved&&Math.hypot(raw.x-g.start.x,raw.y-g.start.y)*camera.zoom<2)return;
+    g.moved=true;clearHover();
+    const guided=smartGuides&&!event.altKey,tolerance=6/camera.zoom;
+    const x=p.x-g.fixed.x,y=p.y-g.fixed.y,along=x*g.direction.x+y*g.direction.y;
+    let straight=event.shiftKey;
+    // Shift holds the line to 45° steps about its other end, as it does while drawing one.
+    if(straight){const length=Math.hypot(x,y),angle=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;p={x:g.fixed.x+Math.cos(angle)*length,y:g.fixed.y+Math.sin(angle)*length};}
+    // Close to its own direction the end slides along the line, so an axis
+    // stays straight while it is trimmed or extended to a tick.
+    else if(guided&&along>0&&Math.abs(x*g.direction.y-y*g.direction.x)<=tolerance){straight=true;p={x:g.fixed.x+g.direction.x*along,y:g.fixed.y+g.direction.y*along};}
+    if(guided){
+      const result=snapDrawingPoint(g.guideIndex??=selectionGuideIndex(),p,{start:g.fixed,tolerance,constrain:straight});
+      renderAlignmentGuides(result,g.fixed);p=result.point;
+    }else $('#smart-guide-overlay').replaceChildren();
+    drawingMeasurement(g.fixed,p);
+    g.element=updatePointPath(g.element,movePathPoint(g.segments,g.index,'end',C.point(g.inverse,p)));
     renderSelection(true);return;
   }
   clearHover();const g=gesture,p=canvasPoint(event,snap&&g.kind!=='move'&&g.tool!=='pencil');let dx=p.x-g.start?.x,dy=p.y-g.start?.y;
@@ -2015,7 +2100,7 @@ host.addEventListener('pointermove',event=>{
   if(gesture?.tool==='pencil'){movePointer(event);return;}
   pendingPointer=event;if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;const next=pendingPointer;pendingPointer=null;if(next)movePointer(next);});
 });
-host.addEventListener('pointerleave',clearHover);
+host.addEventListener('pointerleave',restHover);
 host.addEventListener('pointerup',event=>{
   if(pointerFrame){cancelAnimationFrame(pointerFrame);pointerFrame=0;const next=pendingPointer;pendingPointer=null;if(next)movePointer(next);}
   if(!polyline)clearDrawingGuides();
@@ -2046,7 +2131,7 @@ host.addEventListener('pointercancel',()=>{
   clearDrawingGuides();if(!gesture)return;
   const g=gesture;gesture=null;
   if(g.kind==='page-resize'){pageResize.frame=g.frame;renderPageResize();return;}
-  if(g.kind==='path-point'){
+  if(g.kind==='path-point'||g.kind==='line-end'){
     history.rollback();selection=selection.map(element=>element===g.element?g.original:element);
     if(activePoint)activePoint.element=g.original;
     reindex();renderSelection();return;
@@ -2063,6 +2148,15 @@ host.addEventListener('dblclick',event=>{
   if(hit&&art.contains(hit)&&S.isEditable(hit)){event.preventDefault();setSelection([hit]);editText(event);}
 });
 host.addEventListener('wheel',event=>{event.preventDefault();if(event.ctrlKey||event.metaKey){const r=host.getBoundingClientRect();zoom(Math.exp(-event.deltaY*.008),{x:event.clientX-r.left,y:event.clientY-r.top});}else{camera.x+=event.deltaX/camera.zoom;camera.y+=event.deltaY/camera.zoom;updateCamera();}},{passive:false});
+// A trackpad pinch reaches Safari and the Mac app as gesture events. Other
+// browsers send it as a wheel event with Control held, handled above.
+let pinchScale=1;
+host.addEventListener('gesturestart',event=>{event.preventDefault();pinchScale=1;});
+host.addEventListener('gesturechange',event=>{
+  event.preventDefault();if(!(event.scale>0))return;
+  const r=host.getBoundingClientRect();zoom(event.scale/pinchScale,{x:event.clientX-r.left,y:event.clientY-r.top});pinchScale=event.scale;
+});
+host.addEventListener('gestureend',event=>event.preventDefault());
 document.addEventListener('keydown',event=>{
   if(!$('#busy').hidden){event.preventDefault();return;}
   const mod=event.metaKey||event.ctrlKey,key=event.key.toLowerCase();
@@ -2089,13 +2183,15 @@ document.addEventListener('keydown',event=>{
   if(key.startsWith('arrow')&&selection.length){
     event.preventDefault();const step=event.shiftKey?10:1,dx=key==='arrowleft'?-step:key==='arrowright'?step:0,dy=key==='arrowup'?-step:key==='arrowdown'?step:0;
     if(currentTool==='points')nudgeSelectedPoint(dx,dy);
-    else history.run('Nudge objects',()=>selection.forEach(el=>S.applyWorldMatrix(el,C.translate(dx,dy),art)));
+    else history.run('Nudge objects',()=>moveTargets().forEach(el=>S.applyWorldMatrix(el,C.translate(dx,dy),art)));
     return;
   }
   const found=TOOLS.find(t=>t[2].toLowerCase()===key);if(found){event.preventDefault();activateTool(found[0]);}else if(key==='g')commands.grid();
 });
 document.addEventListener('keyup',event=>{if(event.code==='Space'){spaceDown=false;host.style.cursor=toolCursor();}});
-window.addEventListener('blur',()=>{spaceDown=false;host.style.cursor=toolCursor();});
+// A native Save or Open sheet takes the window's focus and gives it back.
+window.addEventListener('blur',()=>{spaceDown=false;host.style.cursor=toolCursor();restHover();});
+window.addEventListener('focus',restHover);
 new ResizeObserver(()=>updateCamera()).observe(host);
 
 function blankPoster(){return S.svgElement('svg',{width:4536,height:3024,viewBox:'0 0 4536 3024'});}

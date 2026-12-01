@@ -10,6 +10,8 @@ from server import MAX_BODY, create_server
 
 
 PROJECT_SUFFIXES = {'.gourgen', '.json'}
+# The endings a saved file may keep, for the endings that have more than one spelling.
+SAVE_ENDINGS = {'.gourgen': ('.gourgen', '.json'), '.tiff': ('.tiff', '.tif')}
 MAX_FIGURE_BYTES = 64 * 1024 * 1024
 PROJECT_SIZE_ERROR = 'Gourgen projects can be up to 192 MB.'
 
@@ -136,12 +138,34 @@ class DesktopAPI:
         result=self._window.create_file_dialog(webview.FileDialog.SAVE,save_filename=name)
         if not result:
             return {'cancelled':True}
-        path=result[0] if isinstance(result,(list,tuple)) else result
+        path=Path(result[0] if isinstance(result,(list,tuple)) else result)
+        # The Save sheet accepts a name typed without its ending. The Finder and
+        # the Open dialog know the file by that ending, so it is added here.
+        ending=Path(name).suffix.lower()
+        if ending and path.suffix.lower() not in SAVE_ENDINGS.get(ending,(ending,)):
+            path=path.with_name(path.name.rstrip('.')+ending)
+            # The sheet asked about replacing the name as typed, not this one.
+            if path.exists() and not self._confirm_replace(path):
+                return {'cancelled':True}
         data=base64.b64decode(content,validate=True)
         if is_project and len(data) > MAX_BODY:
             raise ValueError(PROJECT_SIZE_ERROR)
         with self._io_lock:self._atomic_write(path,data)
-        return {'saved':True,'name':Path(path).name}
+        return {'saved':True,'name':path.name}
+
+    def _confirm_replace(self, path):
+        from PyObjCTools import AppHelper
+        import AppKit
+        event=threading.Event();result={'replace':False}
+        def show():
+            try:
+                alert=AppKit.NSAlert.alloc().init()
+                alert.setMessageText_('“'+path.name+'” already exists. Do you want to replace it?')
+                alert.setInformativeText_('Gourgen added “'+path.suffix+'” to the name you typed. A file with that name is already in “'+path.parent.name+'”.')
+                alert.addButtonWithTitle_('Replace');cancel=alert.addButtonWithTitle_('Cancel');cancel.setKeyEquivalent_('\x1b')
+                result['replace']=alert.runModal()==AppKit.NSAlertFirstButtonReturn
+            finally:event.set()
+        AppHelper.callAfter(show);event.wait();return result['replace']
 
 
 def main():

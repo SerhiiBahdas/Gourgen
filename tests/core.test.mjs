@@ -79,3 +79,15 @@ test('exact spacing leaves the reference and cross-axis positions fixed',()=>{
   assert.deepEqual(c.spacingOffsets(boxes,'x',1,4),[{x:14,y:0},{x:0,y:0},{x:-16,y:0}]);
   assert.deepEqual(c.spacingOffsets(boxes.slice(1),'x',0,3),[{x:0,y:0},{x:-17,y:0}]);
 });
+test('a project is named after its file once that file has another name',()=>{
+  assert.equal(c.projectFileName('Joint angles'),'Joint angles.gourgen');
+  // Saved under the offered name, the document keeps its own name.
+  assert.equal(c.projectName('Joint angles','Joint angles.gourgen'),'Joint angles');
+  // A name with a slash is offered as its last part, and still belongs to the document.
+  assert.equal(c.projectName('Rate/time','time.gourgen'),'Rate/time');
+  // Saved under a new name or renamed in the Finder, it takes the name of the file.
+  assert.equal(c.projectName('Joint angles - notebook default','Joint angles - cleaned.gourgen'),'Joint angles - cleaned');
+  assert.equal(c.projectName('Untitled poster','Figure 2.JSON'),'Figure 2');
+  assert.equal(c.projectName('Untitled poster','.gourgen'),'Untitled poster');
+  assert.equal(c.projectName('Untitled poster'),'Untitled poster');
+});

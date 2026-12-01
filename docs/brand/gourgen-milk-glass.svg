@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 1024 1024" role="img">
+  <title>Gourgen · milk glass</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f3f4f6"/><stop offset=".48" stop-color="#d9dbe1"/><stop offset="1" stop-color="#c8cad2"/></linearGradient>
+    <linearGradient id="rim" x2=".25" y2="1"><stop stop-color="#ffffff"/><stop offset=".43" stop-color="#ebecf0"/><stop offset=".86" stop-color="#bdc0ca"/><stop offset="1" stop-color="#edeef3"/></linearGradient>
+  </defs>
+  <g transform="translate(50 50) scale(.924)">
+    <path fill="url(#glass)" stroke="url(#rim)" stroke-width="4" d="M253 2H747C919 2 998 81 998 253V747C998 919 919 998 747 998H253C81 998 2 919 2 747V253C2 81 81 2 253 2Z"/>
+    <g transform="translate(132 174) scale(2.06) translate(-103 -106)">
+  <path id="aril" fill="#bf0032" d="M 207,106 C 237,105 261,114 288,118 C 335,124 379,121 404,142 C 426,160 430,195 436,228 C 440,255 452,287 458,321 C 464,351 461,379 450,397 C 442,413 424,424 402,424 C 375,424 325,413 283,403 C 232,391 193,377 160,355 C 122,330 102,297 103,252 C 101,208 120,164 150,132 C 166,116 186,107 207,106 Z"/>
+  <path id="inner-flesh" fill="#d82745" d="M 199,208 C 206,194 222,188 239,190 C 272,191 304,217 334,238 C 364,260 386,267 403,293 C 419,316 426,347 438,366 C 440,345 431,297 433,271 C 433,261 435,253 438,250 C 447,281 456,302 460,336 C 463,358 459,380 450,397 C 439,416 419,426 400,423 C 377,419 354,397 327,382 C 292,363 256,352 232,327 C 207,301 191,271 194,238 C 194,226 195,217 199,208 Z"/>
+  <path id="glint" fill="#fff5e8" d="M 159,181 C 160,170 181,149 197,140 C 208,134 216,133 219,138 C 222,145 208,161 193,172 C 174,186 155,194 159,181 Z"/>
+  <path id="pale-tip" fill="#f9dcc2" d="M 386,409 C 398,412 400,401 409,391 C 421,378 433,377 444,371 C 452,367 455,371 454,380 C 451,400 435,415 418,421 C 409,425 399,425 391,422 C 386,419 384,415 386,409 Z"/>
+    </g>
+  </g>
+</svg>

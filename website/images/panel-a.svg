@@ -1,0 +1,693 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="335.6658020019531" height="237.49705505371094" viewBox="0 0 335.665789 237.497053" version="1.1" stroke-linejoin="round" stroke-linecap="butt" data-figure-content="true" overflow="hidden" x="0" y="0">
+ 
+ <defs stroke-linejoin="round" stroke-linecap="butt">
+  
+ </defs>
+ <g id="amwx33jzj_1_figure_1" stroke-linejoin="round" stroke-linecap="butt">
+  <g id="amwx33jzj_1_patch_1" stroke-linejoin="round" stroke-linecap="butt">
+   <path d="M 0 237.497053  L 335.665789 237.497053  L 335.665789 0  L 0 0  L 0 237.497053  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2" />
+  </g>
+  <g id="amwx33jzj_1_axes_1" stroke-linejoin="round" stroke-linecap="butt">
+   <g id="amwx33jzj_1_patch_2" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 43.870546  L 332.272789 43.870546  L 332.272789 11.448  L 36.078563 11.448  L 36.078563 43.870546  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3" />
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_1" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_xtick_1" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_1" stroke-linejoin="round" stroke-linecap="butt">
+      <defs stroke-linejoin="round" stroke-linecap="butt">
+       <path id="amwx33jzj_1_md12c85e635" d="M 0 0  L 0 2  " stroke="rgb(0, 0, 0)" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt" />
+      </defs>
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="36.078563" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_4" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_2" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_2" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="95.317408" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_5" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_3" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_3" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="154.556253" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_6" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_4" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_4" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="213.795098" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_7" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_5" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_5" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="273.033943" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_8" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_6" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_6" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="332.272789" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_9" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_2" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_ytick_1" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_7" stroke-linejoin="round" stroke-linecap="butt">
+      <defs stroke-linejoin="round" stroke-linecap="butt">
+       <path id="amwx33jzj_1_m04c410f19b" d="M 0 0  L -2 0  " stroke="rgb(0, 0, 0)" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt" />
+      </defs>
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="43.870546" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_a" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_1" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="46.017889" transform="rotate(-0 32.278563 46.017889)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_b">-0.6</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_2" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_8" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="27.659273" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_c" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_2" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="29.806617" transform="rotate(-0 32.278563 29.806617)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_d">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_3" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_9" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="11.448" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_e" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_3" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="13.595344" transform="rotate(-0 32.278563 13.595344)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_f">0.6</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_4" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="13.130906" y="27.659273" transform="rotate(-90 13.130906 27.659273)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="7px" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_g">Angle (rad)</text>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_line2d_10" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 35.630388  L 47.931073 36.805886  L 53.620277 37.143018  L 57.887181 37.177141  L 61.205883 37.000136  L 64.050487 36.659784  L 66.895087 36.111785  L 69.739691 35.334112  L 72.584295 34.317869  L 75.428895 33.068897  L 78.747598 31.346205  L 82.540403 29.100471  L 96.289312 20.64737  L 99.133919 19.281405  L 101.978519 18.157353  L 104.82312 17.298293  L 107.667727 16.713229  L 110.512327 16.397559  L 113.356927 16.333951  L 116.201528 16.494245  L 119.52023 16.916298  L 123.313035 17.632563  L 128.52814 18.870162  L 142.277053 22.278579  L 147.018056 23.170598  L 153.181366 24.075397  L 158.396471 24.891532  L 161.715174 25.612443  L 165.033876 26.572458  L 168.352579 27.792869  L 171.671281 29.256208  L 175.464086 31.165722  L 189.212985 38.355015  L 192.0576 39.458928  L 194.9022 40.298594  L 197.272698 40.769267  L 199.643195 41.016777  L 202.013707 41.034382  L 204.384205 40.822041  L 206.754703 40.386393  L 209.125215 39.740975  L 211.969815 38.719084  L 215.288518 37.248294  L 219.555411 35.065584  L 229.511519 29.845015  L 233.304324 28.174287  L 236.623027 26.963143  L 239.941729 26.007186  L 243.260432 25.287055  L 247.527339 24.601201  L 256.061154 23.284409  L 260.80215 22.280731  L 266.491364 20.814785  L 279.292072 17.393861  L 283.084863 16.657661  L 286.40358 16.245108  L 289.248166 16.113696  L 292.09278 16.223355  L 294.463292 16.516874  L 296.833776 17.002899  L 299.204288 17.683057  L 302.048874 18.74803  L 304.893488 20.063614  L 308.212205 21.866819  L 312.479098 24.482999  L 321.961118 30.437354  L 325.279807 32.232444  L 328.124421 33.557092  L 330.969007 34.657002  L 331.917212 34.971528  L 331.917212 34.971528  " clip-path="url(#amwx33jzj_1_p302ea0207f)" fill="none" stroke-dasharray="1.4, 1.015" stroke-dashoffset="0px" stroke="rgb(0, 114, 178)" stroke-opacity="0.6" stroke-width="0.9333333333333332" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_h" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_11" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 37.533253  L 38.449065 37.682564  L 40.819567 37.575065  L 43.190068 37.220322  L 45.560571 36.631566  L 47.931073 35.826376  L 50.775675 34.60771  L 54.094377 32.908603  L 59.783583 29.65029  L 64.050487 27.332511  L 66.895087 26.044434  L 69.265592 25.20262  L 71.636094 24.609278  L 74.006595 24.284627  L 76.377096 24.23336  L 78.747598 24.444215  L 81.118103 24.889855  L 83.962703 25.673079  L 88.229607 27.140233  L 92.970609 28.73629  L 95.815217 29.45966  L 98.185714 29.845757  L 100.556219 29.997252  L 102.926717 29.894874  L 105.297222 29.534152  L 107.667727 28.924699  L 110.038225 28.089443  L 112.882825 26.839537  L 116.67563 24.88964  L 124.26124 20.901915  L 127.10584 19.673048  L 129.476345 18.853386  L 131.846843 18.258483  L 134.217348 17.918446  L 136.11375 17.846604  L 138.010153 17.963714  L 139.906548 18.277241  L 141.802951 18.791522  L 143.699353 19.506828  L 146.069858 20.67523  L 148.440356 22.123424  L 151.284963 24.161434  L 156.025959 27.925189  L 159.344662 30.456129  L 161.715174 32.031662  L 164.085671 33.324517  L 165.982067 34.120262  L 167.878476 34.687386  L 169.774872 35.020026  L 171.671281 35.12  L 173.567677 34.995869  L 175.464086 34.662356  L 177.834584 33.982874  L 180.205082 33.061174  L 183.523785 31.489613  L 191.109395 27.735086  L 193.953995 26.652565  L 196.324493 26.001065  L 198.695005 25.61441  L 200.5914 25.509097  L 202.487796 25.589092  L 204.384205 25.85212  L 206.754703 26.42563  L 209.125215 27.243726  L 211.969815 28.48572  L 216.236709 30.656901  L 220.977718 33.019709  L 223.822319 34.162359  L 226.192816 34.852447  L 228.089226 35.194458  L 229.985621 35.327029  L 231.882031 35.235172  L 233.778426 34.909862  L 235.674836 34.348636  L 237.571231 33.556554  L 239.467641 32.547428  L 241.838139 31.018191  L 244.682739 28.886452  L 253.21654 22.244624  L 255.587052 20.771331  L 257.957549 19.582755  L 259.853945 18.855756  L 261.750354 18.334064  L 263.64675 18.017426  L 265.543159 17.901277  L 267.439555 17.977737  L 269.810067 18.327769  L 272.180565 18.935941  L 274.551077 19.770301  L 277.395663 21.015657  L 281.188482 22.957548  L 288.774064 26.939516  L 291.618678 28.157853  L 293.98919 28.959661  L 296.359674 29.530922  L 298.730186 29.850525  L 301.100698 29.910662  L 303.471181 29.717605  L 305.841693 29.292428  L 308.686279 28.527996  L 312.479098 27.230844  L 318.168299 25.260324  L 321.012913 24.527328  L 323.383397 24.143866  L 325.753909 24.009442  L 328.124421 24.147042  L 330.494905 24.563335  L 331.917212 24.9436  L 331.917212 24.9436  " clip-path="url(#amwx33jzj_1_p302ea0207f)" fill="none" stroke-dasharray="1.4, 1.015" stroke-dashoffset="0px" stroke="rgb(178, 24, 43)" stroke-opacity="0.6" stroke-width="0.9333333333333332" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_i" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_3" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 43.870546  L 36.078563 11.448  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_j" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_4" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 43.870546  L 332.272789 43.870546  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_k" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_12" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 35.630388  L 47.931073 36.80047  L 53.620277 37.132336  L 57.887181 37.162642  L 61.205883 36.984231  L 64.524586 36.568021  L 67.36919 35.983768  L 70.213793 35.16672  L 73.058394 34.10941  L 75.902997 32.81944  L 79.2217 31.0516  L 83.014502 28.761902  L 95.341114 21.036783  L 98.659817 19.360957  L 101.504417 18.181615  L 104.349024 17.268283  L 106.719522 16.719653  L 109.090027 16.364202  L 111.934627 16.182643  L 114.779228 16.246037  L 117.623835 16.520938  L 120.942537 17.055609  L 125.209438 17.98205  L 131.846843 19.694962  L 140.380651 21.873251  L 145.121653 22.863447  L 149.862656 23.632245  L 159.818764 25.126014  L 163.137467 25.920639  L 165.982067 26.811944  L 169.30077 28.105934  L 172.619486 29.647718  L 176.88638 31.905275  L 188.264795 38.121527  L 191.109395 39.364698  L 193.953995 40.355879  L 196.324493 40.955891  L 198.695005 41.330658  L 201.065503 41.469382  L 203.436 41.368204  L 205.806512 41.029963  L 208.17701 40.464414  L 210.547508 39.688859  L 213.392108 38.516556  L 216.710811 36.887504  L 221.451821 34.273575  L 228.563328 30.3461  L 232.356133 28.517128  L 235.674836 27.170158  L 238.519436 26.233264  L 241.838139 25.395841  L 245.156841 24.792146  L 251.320144 23.968618  L 256.535242 23.161313  L 260.80215 22.271304  L 266.017262 20.929611  L 281.188482 16.794304  L 284.50717 16.178057  L 287.351785 15.840424  L 290.196371 15.723934  L 292.566883 15.822175  L 294.937395 16.114797  L 297.307878 16.611217  L 299.67839 17.314176  L 302.048874 18.219417  L 304.893488 19.556  L 307.738103 21.132891  L 311.530894 23.521683  L 324.331602 31.904226  L 327.650319 33.633714  L 330.494905 34.859103  L 331.917212 35.376417  L 331.917212 35.376417  " clip-path="url(#amwx33jzj_1_p302ea0207f)" fill="none" stroke="rgb(0, 114, 178)" stroke-width="1.1333333333333333" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_l" data-fixed-stroke="0.85" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.85px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_13" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 37.533253  L 38.449065 37.678447  L 40.819567 37.568302  L 43.190068 37.212239  L 45.560571 36.623115  L 47.931073 35.817848  L 50.775675 34.599037  L 54.094377 32.898783  L 59.309483 29.905493  L 63.576386 27.536219  L 66.420988 26.189161  L 68.79149 25.28822  L 71.161991 24.631276  L 73.532496 24.242897  L 75.902997 24.132002  L 78.273499 24.2914  L 80.644 24.697507  L 83.488604 25.453461  L 87.281405 26.753337  L 92.970609 28.74076  L 95.815217 29.490478  L 98.185714 29.896162  L 100.556219 30.06321  L 102.926717 29.970695  L 105.297222 29.612726  L 107.667727 28.997774  L 110.038225 28.147945  L 112.882825 26.868135  L 116.67563 24.859393  L 124.26124 20.726686  L 127.10584 19.447382  L 129.476345 18.590134  L 131.846843 17.962828  L 134.217348 17.596533  L 136.11375 17.508504  L 138.010153 17.614097  L 139.906548 17.921269  L 141.802951 18.435029  L 143.699353 19.156547  L 145.595756 20.081856  L 147.966261 21.507836  L 150.336759 23.193966  L 153.655461 25.858581  L 159.344662 30.504285  L 161.715174 32.1698  L 164.085671 33.544353  L 165.982067 34.395879  L 167.878476 35.008294  L 169.774872 35.374758  L 171.671281 35.496646  L 173.567677 35.382403  L 175.464086 35.046788  L 177.360482 34.510478  L 179.73098 33.598626  L 182.575594 32.235788  L 193.00579 26.890501  L 195.376302 26.059658  L 197.7468 25.492924  L 199.643195 25.249157  L 201.539605 25.200187  L 203.436 25.347638  L 205.33241 25.687358  L 207.702908 26.366329  L 210.073406 27.295828  L 212.918006 28.670714  L 217.659016 31.279838  L 221.451821 33.274806  L 223.822319 34.314533  L 226.192816 35.107709  L 228.089226 35.525137  L 229.985621 35.723916  L 231.882031 35.686619  L 233.778426 35.401892  L 235.674836 34.864924  L 237.571231 34.07839  L 239.467641 33.053845  L 241.838139 31.473229  L 244.682739 29.231894  L 254.164744 21.384966  L 256.535242 19.884054  L 258.431652 18.910529  L 260.328047 18.152397  L 262.224457 17.613811  L 264.120852 17.293219  L 266.017262 17.184886  L 267.913657 17.279939  L 269.810067 17.567015  L 272.180565 18.17501  L 274.551077 19.030316  L 277.395663 20.330208  L 280.71438 22.124448  L 290.196371 27.494522  L 293.040985 28.742318  L 295.411469 29.533612  L 297.781981 30.063318  L 299.67839 30.285391  L 301.5748 30.324359  L 303.945284 30.120898  L 306.315796 29.657183  L 308.686279 28.970623  L 312.004996 27.741174  L 319.590606 24.791379  L 321.961118 24.140009  L 324.331602 23.729838  L 326.228011 23.603029  L 328.124421 23.669081  L 330.020802 23.933113  L 331.917212 24.39311  L 331.917212 24.39311  " clip-path="url(#amwx33jzj_1_p302ea0207f)" fill="none" stroke="rgb(178, 24, 43)" stroke-width="1.1333333333333333" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_m" data-fixed-stroke="0.85" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.85px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_legend_1" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_line2d_14" stroke-linejoin="round" stroke-linecap="butt">
+     <path d="M 38.478563 5.7555  L 43.278563 5.7555  L 48.078563 5.7555  " fill="none" stroke="rgb(0, 114, 178)" stroke-width="1.4666666666666668" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_n" data-fixed-stroke="1.1" vector-effect="non-scaling-stroke" style="stroke-width: calc(1.1px * var(--gourgen-zoom, 1));" />
+    </g>
+    <g id="amwx33jzj_1_text_5" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="52.878563" y="7.8555" transform="rotate(-0 52.878563 7.8555)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="start" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_o">Joint 1</text>
+    </g>
+    <g id="amwx33jzj_1_line2d_15" stroke-linejoin="round" stroke-linecap="butt">
+     <path d="M 77.155125 5.7555  L 81.955125 5.7555  L 86.755125 5.7555  " fill="none" stroke="rgb(178, 24, 43)" stroke-width="1.4666666666666668" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_p" data-fixed-stroke="1.1" vector-effect="non-scaling-stroke" style="stroke-width: calc(1.1px * var(--gourgen-zoom, 1));" />
+    </g>
+    <g id="amwx33jzj_1_text_6" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="91.555125" y="7.8555" transform="rotate(-0 91.555125 7.8555)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="start" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_q">Joint 2</text>
+    </g>
+    <g id="amwx33jzj_1_line2d_16" stroke-linejoin="round" stroke-linecap="butt">
+     <path d="M 115.831688 5.7555  L 120.631688 5.7555  L 125.431688 5.7555  " fill="none" stroke-dasharray="1.6, 1.16" stroke-dashoffset="0px" stroke="rgb(51, 51, 51)" stroke-width="1.0666666666666667" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_r" data-fixed-stroke="0.8" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.8px * var(--gourgen-zoom, 1));" />
+    </g>
+    <g id="amwx33jzj_1_text_7" stroke-linejoin="round" stroke-linecap="butt">
+     <text transform="rotate(-0 130.231688 7.8555)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="start" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_s" data-text-runs="[{&quot;text&quot;:&quot;RK4&quot;}]" xml:space="preserve" data-source-text="RK4" data-wrap-width="0" data-line-height="1.25" data-text-origin="{&quot;x&quot;:130.231688,&quot;y&quot;:7.8555}" data-text-lines="[{&quot;x&quot;:130.231688,&quot;y&quot;:7.8555,&quot;start&quot;:0,&quot;end&quot;:3}]"><tspan x="130.231688" y="7.8555" text-anchor="start">RK4</tspan></text>
+    </g>
+    <g id="amwx33jzj_1_line2d_17" stroke-linejoin="round" stroke-linecap="butt">
+     <path d="M 163.836375 5.7555  L 168.636375 5.7555  L 173.436375 5.7555  " fill="none" stroke="rgb(51, 51, 51)" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_t" data-fixed-stroke="0.9" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.9px * var(--gourgen-zoom, 1));" />
+    </g>
+    <g id="amwx33jzj_1_text_8" stroke-linejoin="round" stroke-linecap="butt">
+     <text transform="rotate(-0 178.236375 7.8555)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="start" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_u" data-text-runs="[{&quot;text&quot;:&quot;ANNet&quot;}]" xml:space="preserve" data-source-text="ANNet" data-wrap-width="0" data-line-height="1.25" data-text-origin="{&quot;x&quot;:178.236375,&quot;y&quot;:7.8555}" data-text-lines="[{&quot;x&quot;:178.236375,&quot;y&quot;:7.8555,&quot;start&quot;:0,&quot;end&quot;:5}]"><tspan x="178.236375" y="7.8555" text-anchor="start">ANNet</tspan></text>
+    </g>
+   </g>
+  </g>
+  <g id="amwx33jzj_1_axes_2" stroke-linejoin="round" stroke-linecap="butt">
+   <g id="amwx33jzj_1_patch_5" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 65.107313  L 332.272789 65.107313  L 332.272789 51.489844  L 36.078563 51.489844  L 36.078563 65.107313  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_v" />
+   </g>
+   <g id="amwx33jzj_1_line2d_18" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 58.298579  L 332.272789 58.298579  " clip-path="url(#amwx33jzj_1_p05353426ef)" fill="none" stroke-dasharray="0.63, 0.63" stroke-dashoffset="0px" stroke="rgb(138, 138, 138)" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_w" data-fixed-stroke="0.45" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.45px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_3" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_xtick_7" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_19" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="36.078563" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_x" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_8" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_20" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="95.317408" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_y" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_9" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_21" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="154.556253" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_z" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_10" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_22" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="213.795098" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_10" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_11" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_23" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="273.033943" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_11" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_12" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_24" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="332.272789" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_12" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_4" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_ytick_4" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_25" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="65.107313" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_13" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_9" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="67.254657" transform="rotate(-0 32.278563 67.254657)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_14">-0.05</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_5" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_26" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="58.298579" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_15" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_10" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="60.445922" transform="rotate(-0 32.278563 60.445922)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_16">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_6" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_27" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="51.489844" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_17" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_11" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="53.637188" transform="rotate(-0 32.278563 53.637188)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_18">0.05</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_12" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="13.411688" y="58.298579" transform="rotate(-90 13.411688 58.298579)" fill="rgb(85, 85, 85)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_19">Error</text>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_patch_6" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 65.107313  L 36.078563 51.489844  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_1a" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_7" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 65.107313  L 332.272789 65.107313  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_1b" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_28" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 58.298579  L 82.0663 58.104677  L 97.711612 57.657753  L 107.667727 57.498736  L 115.727432 57.606188  L 148.914458 58.418056  L 155.551871 58.235807  L 166.930272 57.874865  L 172.619486 57.969409  L 178.308687 58.281331  L 184.946092 58.873152  L 199.643195 60.30483  L 204.858308 60.520222  L 209.599303 60.488161  L 214.340313 60.222317  L 219.555411 59.695623  L 238.045334 57.55628  L 242.312241 57.417886  L 246.579134 57.51705  L 254.164744 58.006511  L 259.853945 58.235995  L 265.543159 58.233158  L 271.706462 58.011387  L 278.343868 57.549607  L 285.455375 56.820128  L 294.463292 55.896023  L 299.204288 55.648068  L 302.997079 55.655807  L 306.789898 55.881629  L 310.582689 56.335603  L 314.84961 57.085767  L 330.969007 60.22239  L 331.917212 60.339221  L 331.917212 60.339221  " clip-path="url(#amwx33jzj_1_p05353426ef)" fill="none" stroke="rgb(0, 114, 178)" stroke-width="0.9333333333333332" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_1c" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_29" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 58.298579  L 50.775675 58.254862  L 62.628185 58.144243  L 79.2217 57.846968  L 86.333204 58.022777  L 105.771324 58.692536  L 110.98643 58.550752  L 116.201528 58.188059  L 134.69145 56.653635  L 140.380651 56.500912  L 145.121653 56.582339  L 148.914458 56.843725  L 152.707263 57.323732  L 157.448266 58.170305  L 165.033876 59.553256  L 168.826681 60.008601  L 172.619486 60.229378  L 176.412277 60.208319  L 180.205082 59.950805  L 183.997887 59.475985  L 189.212985 58.565223  L 196.798595 57.210151  L 201.065503 56.697189  L 204.858308 56.480056  L 208.17701 56.504095  L 211.495713 56.741371  L 215.288518 57.262109  L 219.555411 58.100845  L 229.985621 60.298889  L 233.304324 60.734521  L 236.148938 60.916976  L 238.993539 60.880808  L 241.838139 60.591967  L 244.682739 60.039609  L 247.527339 59.256408  L 258.905754 55.812601  L 262.224457 55.163785  L 265.543159 54.726387  L 268.861862 54.493788  L 272.180565 54.463489  L 275.499253 54.642278  L 278.81797 55.045022  L 282.136658 55.677611  L 285.929478 56.635124  L 297.781981 59.859102  L 301.100698 60.420732  L 303.945284 60.670909  L 306.789898 60.673487  L 309.634484 60.41387  L 312.479098 59.905023  L 315.797787 59.064121  L 325.753909 56.320715  L 328.598523 55.820951  L 331.443109 55.545819  L 331.917212 55.524112  L 331.917212 55.524112  " clip-path="url(#amwx33jzj_1_p05353426ef)" fill="none" stroke="rgb(178, 24, 43)" stroke-width="0.9333333333333332" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_1d" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+  </g>
+  <g id="amwx33jzj_1_axes_3" stroke-linejoin="round" stroke-linecap="butt">
+   <g id="amwx33jzj_1_patch_8" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 119.901415  L 332.272789 119.901415  L 332.272789 87.47887  L 36.078563 87.47887  L 36.078563 119.901415  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1e" />
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_5" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_xtick_13" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_30" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="36.078563" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1f" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_14" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_31" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="95.317408" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1g" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_15" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_32" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="154.556253" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1h" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_16" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_33" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="213.795098" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1i" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_17" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_34" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="273.033943" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1j" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_18" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_35" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="332.272789" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1k" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_6" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_ytick_7" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_36" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="119.901415" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1l" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_13" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="122.048759" transform="rotate(-0 32.278563 122.048759)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1m">-2</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_8" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_37" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="103.690143" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1n" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_14" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="105.837486" transform="rotate(-0 32.278563 105.837486)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1o">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_9" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_38" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="87.47887" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1p" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_15" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="89.626213" transform="rotate(-0 32.278563 89.626213)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1q">2</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_16" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="13.130906" y="103.690143" transform="rotate(-90 13.130906 103.690143)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="7px" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1r">Vel. (rad/s)</text>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_line2d_39" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 105.616873  L 41.293667 105.528712  L 46.508771 105.222238  L 50.775675 104.764739  L 54.094377 104.213753  L 56.938979 103.550527  L 59.783583 102.673429  L 62.628185 101.572158  L 65.94689 100.040232  L 71.636094 97.091588  L 75.902997 94.976424  L 78.747598 93.786356  L 81.118103 93.004175  L 83.488604 92.461325  L 85.385006 92.22438  L 87.281405 92.176767  L 89.177808 92.323669  L 91.07421 92.662179  L 93.444712 93.337766  L 95.815217 94.260572  L 98.659817 95.630067  L 102.452622 97.757214  L 112.40873 103.547533  L 115.727432 105.119673  L 118.572033 106.215031  L 121.416633 107.063781  L 124.26124 107.677063  L 127.10584 108.078184  L 130.424543 108.309918  L 133.743246 108.313897  L 137.061948 108.109271  L 140.854753 107.651054  L 151.284963 106.168971  L 153.655461 106.178448  L 155.551871 106.377733  L 157.922369 106.876766  L 160.292866 107.619244  L 163.611569 108.925702  L 170.248974 111.622173  L 173.093575 112.529945  L 175.464086 113.089618  L 177.834584 113.43319  L 180.205082 113.529361  L 182.101492 113.410083  L 183.997887 113.105818  L 185.894283 112.612925  L 188.264795 111.738168  L 190.635292 110.600184  L 193.479893 108.945623  L 196.798595 106.728809  L 203.910103 101.585722  L 207.702908 98.996434  L 210.547508 97.293191  L 212.918006 96.102012  L 215.288518 95.164194  L 217.659016 94.507272  L 219.555411 94.190488  L 221.925923 94.049356  L 224.296421 94.173015  L 226.666919 94.534713  L 229.037431 95.104009  L 231.882031 96.013554  L 235.674836 97.491882  L 241.838139 99.928899  L 244.208637 100.619119  L 246.579134 101.053333  L 248.475544 101.195115  L 250.846042 101.131727  L 253.690642 100.786453  L 258.905754 99.835333  L 263.172648 99.148436  L 266.491364 98.810154  L 269.810067 98.685394  L 273.128769 98.795861  L 275.973356 99.096973  L 278.81797 99.611886  L 281.662584 100.364654  L 284.50717 101.371293  L 287.351785 102.628155  L 290.670473 104.368804  L 294.937395 106.896342  L 302.048874 111.156149  L 304.893488 112.625122  L 307.264 113.648935  L 309.634484 114.439333  L 312.004996 114.956939  L 313.901406 115.157164  L 315.797787 115.162113  L 317.694197 114.975656  L 320.064709 114.491322  L 322.435192 113.761067  L 325.279807 112.623184  L 328.598523 111.045488  L 331.917212 109.339206  L 331.917212 109.339206  " clip-path="url(#amwx33jzj_1_p81aa1a8d54)" fill="none" stroke-dasharray="1.4, 1.015" stroke-dashoffset="0px" stroke="rgb(0, 114, 178)" stroke-opacity="0.6" stroke-width="0.9333333333333332" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1s" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_40" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 105.789245  L 41.767767 101.208015  L 45.560571 98.439823  L 48.405173 96.609782  L 50.775675 95.313131  L 53.146178 94.291471  L 55.042579 93.71988  L 56.938979 93.405073  L 58.835382 93.375723  L 60.257684 93.551766  L 61.679984 93.899655  L 63.576386 94.623186  L 65.472787 95.620691  L 67.36919 96.854255  L 69.739691 98.654165  L 73.532496 101.872815  L 77.799396 105.467199  L 80.169901 107.205211  L 82.0663 108.360665  L 83.962703 109.248463  L 85.385006 109.711763  L 86.807307 109.986317  L 88.229607 110.064614  L 89.651907 109.94546  L 91.07421 109.634072  L 92.970609 108.939978  L 94.867012 107.964751  L 97.237517 106.428895  L 100.082117 104.269531  L 108.141822 97.902401  L 110.512327 96.381957  L 112.40873 95.394952  L 114.305132 94.651863  L 116.201528 94.179662  L 118.09793 93.993437  L 119.994333 94.095474  L 121.890735 94.476223  L 123.787138 95.116932  L 125.68354 95.993202  L 128.054038 97.379265  L 130.424543 99.041208  L 133.269143 101.335267  L 136.587846 104.334159  L 141.328856 108.982362  L 145.595756 113.115919  L 147.966261 115.132082  L 149.862656 116.456561  L 151.284963 117.217653  L 152.707263 117.736374  L 154.129564 117.981449  L 155.551871 117.933402  L 156.974164 117.587628  L 158.396471 116.955103  L 159.818764 116.060654  L 161.715174 114.521951  L 163.611569 112.677333  L 166.456169 109.551637  L 173.567677 101.518187  L 175.938189 99.20689  L 177.834584 97.614356  L 179.73098 96.30499  L 181.153287 95.536687  L 182.575594 94.969834  L 183.997887 94.616398  L 185.420194 94.482936  L 186.842487 94.569704  L 188.264795 94.870343  L 189.687088 95.372222  L 191.583497 96.322899  L 193.479893 97.546544  L 195.85039 99.370815  L 199.169093 102.270026  L 205.806512 108.193959  L 208.17701 110.004753  L 210.073406 111.214798  L 211.969815 112.150272  L 213.392108 112.640375  L 214.814415 112.92953  L 216.236709 113.005668  L 217.659016 112.862928  L 219.081323 112.501942  L 220.503616 111.929471  L 221.925923 111.157465  L 223.822319 109.845748  L 225.718728 108.252852  L 228.089226 105.941733  L 230.933826 102.832882  L 238.993539 93.745632  L 240.889934 92.002621  L 242.312241 90.919935  L 243.734534 90.075692  L 245.156841 89.504269  L 246.579134 89.228752  L 248.001442 89.257353  L 249.423749 89.582048  L 250.846042 90.179871  L 252.268349 91.016549  L 254.164744 92.432675  L 256.535242 94.545268  L 260.328047 98.31832  L 266.017262 103.967719  L 269.335964 106.926085  L 272.180565 109.141213  L 274.551077 110.701583  L 276.447458 111.727445  L 278.343868 112.52669  L 280.240277 113.073449  L 282.136658 113.345814  L 284.033068 113.329402  L 285.929478 113.020524  L 287.825887 112.428053  L 289.722268 111.573433  L 291.618678 110.488839  L 293.98919 108.871537  L 297.307878 106.282076  L 303.945284 100.991367  L 306.315796 99.425036  L 308.212205 98.41939  L 310.108587 97.690995  L 311.530894 97.352587  L 312.953201 97.206534  L 314.375508 97.259255  L 315.797787 97.510732  L 317.220094 97.954546  L 319.116504 98.823459  L 321.012913 99.969462  L 323.383397 101.709977  L 326.702114 104.510933  L 331.917212 109.030979  L 331.917212 109.030979  " clip-path="url(#amwx33jzj_1_p81aa1a8d54)" fill="none" stroke-dasharray="1.4, 1.015" stroke-dashoffset="0px" stroke="rgb(178, 24, 43)" stroke-opacity="0.6" stroke-width="0.9333333333333332" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1t" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_9" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 119.901415  L 36.078563 87.47887  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_1u" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_10" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 119.901415  L 332.272789 119.901415  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_1v" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_41" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 105.616873  L 43.664169 105.41519  L 48.405173 105.039802  L 52.197977 104.546286  L 55.516679 103.904432  L 58.361281 103.147164  L 61.205883 102.169939  L 64.050487 100.974397  L 67.843289 99.112549  L 76.851199 94.538  L 79.695799 93.405879  L 82.0663 92.691987  L 84.436805 92.233926  L 86.333204 92.075744  L 88.229607 92.112833  L 90.126009 92.346524  L 92.022412 92.770171  L 94.392913 93.545447  L 96.763414 94.557067  L 99.608015 96.015959  L 103.40082 98.230393  L 111.934627 103.319106  L 115.25333 104.977487  L 118.09793 106.141797  L 120.942537 107.046222  L 123.787138 107.701423  L 126.631738 108.134519  L 129.950441 108.397112  L 133.269143 108.430321  L 136.587846 108.249557  L 140.380651 107.804416  L 145.121653 106.993134  L 149.862656 106.224728  L 152.233161 106.045417  L 154.603666 106.116268  L 156.500061 106.385081  L 158.870573 106.981168  L 161.241071 107.817756  L 165.033876 109.445463  L 170.248974 111.673825  L 173.093575 112.655964  L 175.464086 113.275028  L 177.834584 113.675315  L 180.205082 113.824813  L 182.101492 113.744557  L 183.997887 113.474447  L 185.894283 113.008821  L 187.790692 112.349139  L 190.16119 111.266989  L 192.531688 109.933346  L 195.376302 108.07327  L 199.169093 105.313661  L 207.702908 98.99419  L 210.547508 97.178764  L 212.918006 95.896001  L 215.288518 94.872693  L 217.184913 94.262618  L 219.081323 93.847194  L 220.977718 93.627  L 222.874114 93.595548  L 225.244626 93.803108  L 227.615124 94.256743  L 229.985621 94.923345  L 232.830222 95.95371  L 236.623027 97.591726  L 241.838139 99.867731  L 244.208637 100.675072  L 246.105046 101.1288  L 248.001442 101.383837  L 249.897837 101.431362  L 252.268349 101.236608  L 255.112949 100.746565  L 264.120852 99.00221  L 267.439555 98.649251  L 270.758258 98.523386  L 274.076974 98.640227  L 276.92156 98.952501  L 279.766175 99.488054  L 282.610761 100.275601  L 285.455375 101.338575  L 288.29999 102.674368  L 291.618678 104.528304  L 295.885571 107.219154  L 302.997079 111.743899  L 305.841693 113.297184  L 308.212205 114.372949  L 310.582689 115.192643  L 312.479098 115.633243  L 314.375508 115.864649  L 316.271889 115.879684  L 318.168299 115.681532  L 320.064709 115.28316  L 322.435192 114.535196  L 324.805704 113.55596  L 327.650319 112.152521  L 331.917212 109.786627  L 331.917212 109.786627  " clip-path="url(#amwx33jzj_1_p81aa1a8d54)" fill="none" stroke="rgb(0, 114, 178)" stroke-width="1.1333333333333333" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_1w" data-fixed-stroke="0.85" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.85px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_42" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 105.789245  L 44.13827 99.479289  L 47.456972 97.225398  L 50.301574 95.578783  L 52.672077 94.484061  L 54.568478 93.83887  L 56.464881 93.43702  L 58.361281 93.309408  L 59.783583 93.407326  L 61.205883 93.676757  L 63.102286 94.301564  L 64.998687 95.214499  L 66.895087 96.383225  L 69.265592 98.133548  L 72.584295 100.930313  L 78.273499 105.804108  L 80.644 107.532394  L 82.540403 108.666291  L 84.436805 109.518202  L 85.859105 109.945071  L 87.281405 110.177059  L 88.703709 110.208469  L 90.126009 110.040067  L 91.548309 109.678806  L 93.444712 108.919371  L 95.341114 107.881666  L 97.711612 106.273004  L 100.556219 104.035283  L 108.141822 97.855255  L 110.512327 96.256654  L 112.40873 95.206079  L 114.305132 94.403053  L 116.201528 93.879945  L 117.623835 93.683792  L 119.046135 93.659173  L 120.942537 93.88836  L 122.83894 94.400645  L 124.735335 95.170622  L 126.631738 96.169665  L 129.002243 97.698154  L 131.372741 99.493578  L 134.217348 101.934458  L 137.536051 105.085239  L 143.225251 110.879612  L 146.543954 114.127683  L 148.914458 116.135427  L 150.810861 117.408609  L 152.233161 118.098063  L 153.655461 118.513979  L 155.077768 118.627751  L 156.500061 118.427693  L 157.922369 117.918832  L 159.344662 117.120284  L 160.766969 116.062667  L 162.663364 114.318103  L 165.033876 111.747951  L 168.826681 107.197663  L 173.093575 102.145236  L 175.464086 99.625413  L 177.834584 97.448097  L 179.73098 96.022124  L 181.153287 95.169341  L 182.575594 94.522374  L 183.997887 94.095228  L 185.420194 93.896809  L 186.842487 93.929983  L 188.264795 94.191043  L 189.687088 94.669575  L 191.109395 95.348827  L 193.00579 96.528074  L 194.9022 97.963318  L 197.272698 100.019155  L 201.539605 104.096165  L 205.806512 108.120886  L 208.17701 110.099679  L 210.073406 111.448728  L 211.969815 112.521482  L 213.392108 113.110179  L 214.814415 113.491875  L 216.236709 113.65227  L 217.659016 113.582763  L 219.081323 113.280887  L 220.503616 112.75058  L 221.925923 112.001942  L 223.822319 110.691266  L 225.718728 109.066619  L 228.089226 106.674707  L 230.933826 103.416264  L 240.415832 92.106972  L 242.312241 90.384516  L 243.734534 89.367733  L 245.156841 88.634666  L 246.579134 88.217842  L 247.527339 88.126542  L 248.475544 88.186012  L 249.897837 88.54989  L 251.320144 89.21765  L 252.742451 90.146965  L 254.638847 91.706092  L 257.009345 94.006496  L 261.276252 98.57736  L 266.017262 103.584293  L 269.335964 106.764634  L 272.180565 109.173811  L 274.551077 110.903689  L 276.92156 112.331449  L 278.81797 113.220268  L 280.71438 113.847538  L 282.610761 114.183462  L 284.033068 114.230667  L 285.455375 114.097143  L 286.877682 113.783721  L 288.774064 113.096962  L 290.670473 112.127642  L 292.566883 110.91238  L 294.937395 109.11494  L 298.256083 106.254086  L 304.419386 100.812327  L 306.789898 99.030402  L 308.686279 97.862881  L 310.582689 96.992345  L 312.004996 96.566809  L 313.427303 96.35539  L 314.84961 96.36832  L 316.271889 96.607915  L 317.694197 97.068087  L 319.116504 97.734905  L 321.012913 98.909649  L 322.909295 100.355374  L 325.279807 102.441585  L 329.5467 106.572828  L 331.917212 108.843533  L 331.917212 108.843533  " clip-path="url(#amwx33jzj_1_p81aa1a8d54)" fill="none" stroke="rgb(178, 24, 43)" stroke-width="1.1333333333333333" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_1x" data-fixed-stroke="0.85" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.85px * var(--gourgen-zoom, 1));" />
+   </g>
+  </g>
+  <g id="amwx33jzj_1_axes_4" stroke-linejoin="round" stroke-linecap="butt">
+   <g id="amwx33jzj_1_patch_11" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 141.138183  L 332.272789 141.138183  L 332.272789 127.520714  L 36.078563 127.520714  L 36.078563 141.138183  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1y" />
+   </g>
+   <g id="amwx33jzj_1_line2d_43" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 134.329448  L 332.272789 134.329448  " clip-path="url(#amwx33jzj_1_p33a5d7aea6)" fill="none" stroke-dasharray="0.63, 0.63" stroke-dashoffset="0px" stroke="rgb(138, 138, 138)" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_1z" data-fixed-stroke="0.45" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.45px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_7" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_xtick_19" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_44" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="36.078563" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_20" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_20" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_45" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="95.317408" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_21" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_21" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_46" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="154.556253" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_22" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_22" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_47" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="213.795098" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_23" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_23" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_48" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="273.033943" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_24" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_24" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_49" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="332.272789" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_25" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_8" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_ytick_10" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_50" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="141.138183" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_26" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_17" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="143.285527" transform="rotate(-0 32.278563 143.285527)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_27">-0.2</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_11" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_51" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="134.329448" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_28" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_18" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="136.476792" transform="rotate(-0 32.278563 136.476792)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_29">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_12" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_52" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="127.520714" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2a" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_19" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="129.668057" transform="rotate(-0 32.278563 129.668057)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2b">0.2</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_20" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="13.411688" y="134.329448" transform="rotate(-90 13.411688 134.329448)" fill="rgb(85, 85, 85)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2c">Error</text>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_patch_12" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 141.138183  L 36.078563 127.520714  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_2d" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_13" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 141.138183  L 332.272789 141.138183  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_2e" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_53" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 134.329448  L 37.974964 134.305296  L 74.954796 134.325524  L 95.815217 133.768251  L 102.452622 133.912527  L 110.512327 134.322591  L 119.046135 134.743581  L 125.68354 134.793298  L 142.277053 134.631239  L 147.492158 134.339833  L 157.448266 133.635739  L 161.241071 133.694824  L 165.507979 134.028589  L 185.420194 135.966835  L 189.687088 136.094788  L 193.479893 135.988281  L 198.220902 135.607916  L 203.910103 134.908857  L 211.02161 133.770642  L 217.659016 132.788426  L 221.451821 132.423449  L 225.244626 132.281242  L 229.037431 132.352688  L 233.304324 132.666922  L 237.097129 133.168628  L 241.364036 133.973376  L 247.053237 135.071382  L 249.423749 135.331324  L 251.794247 135.388096  L 255.112949 135.174993  L 282.136658 132.69577  L 286.40358 132.531588  L 290.196371 132.628836  L 293.98919 132.974708  L 297.781981 133.551427  L 302.048874 134.421881  L 315.323713 137.354095  L 318.168299 137.610537  L 321.012913 137.641814  L 324.331602 137.430128  L 328.124421 136.927028  L 331.917212 136.20862  L 331.917212 136.20862  " clip-path="url(#amwx33jzj_1_p33a5d7aea6)" fill="none" stroke="rgb(0, 114, 178)" stroke-width="0.9333333333333332" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_2f" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_54" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 134.329448  L 37.026763 134.404727  L 47.931073 134.470576  L 55.516679 134.285797  L 69.739691 133.739963  L 74.954796 133.955649  L 81.592201 134.479858  L 89.177808 135.032492  L 94.392913 135.169369  L 98.659817 135.061862  L 103.40082 134.695959  L 109.090027 134.002309  L 117.149732 132.98452  L 120.468435 132.811307  L 124.735335 132.831534  L 130.424543 133.090603  L 137.536051 133.681234  L 142.277053 134.257699  L 146.069858 134.931626  L 149.862656 135.843004  L 154.129564 136.870315  L 156.974164 137.286565  L 159.344662 137.41381  L 161.715174 137.314989  L 164.085671 137.001565  L 167.404374 136.315116  L 173.567677 134.752615  L 183.523785 132.240151  L 186.842487 131.64262  L 189.687088 131.37833  L 192.0576 131.376879  L 194.9022 131.620378  L 198.220902 132.156686  L 202.013707 132.998796  L 206.754703 134.299551  L 216.710811 137.153476  L 219.555411 137.668433  L 221.925923 137.876251  L 224.296421 137.859724  L 226.666919 137.63314  L 229.511519 137.122287  L 232.356133 136.381237  L 235.200734 135.414047  L 238.045334 134.214314  L 241.838139 132.326224  L 245.630944 130.467918  L 247.527339 129.761316  L 249.423749 129.335853  L 250.846042 129.221567  L 252.742451 129.312185  L 255.112949 129.707519  L 258.431652 130.545676  L 274.551077 135.178291  L 284.981273 138.321632  L 287.351785 138.690627  L 289.722268 138.832291  L 292.09278 138.742011  L 294.463292 138.423893  L 296.833776 137.890236  L 299.67839 136.993118  L 302.522977 135.855015  L 306.315796 134.062646  L 312.004996 131.325294  L 314.375508 130.463397  L 316.271889 130.003953  L 318.168299 129.780343  L 320.064709 129.791254  L 321.961118 130.014659  L 324.331602 130.546137  L 326.702114 131.30361  L 329.5467 132.444636  L 331.917212 133.542176  L 331.917212 133.542176  " clip-path="url(#amwx33jzj_1_p33a5d7aea6)" fill="none" stroke="rgb(178, 24, 43)" stroke-width="0.9333333333333332" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_2g" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+  </g>
+  <g id="amwx33jzj_1_axes_5" stroke-linejoin="round" stroke-linecap="butt">
+   <g id="amwx33jzj_1_patch_14" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 195.932285  L 332.272789 195.932285  L 332.272789 163.509739  L 36.078563 163.509739  L 36.078563 195.932285  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2h" />
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_9" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_xtick_25" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_55" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="36.078563" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2i" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_26" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_56" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="95.317408" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2j" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_27" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_57" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="154.556253" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2k" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_28" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_58" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="213.795098" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2l" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_29" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_59" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="273.033943" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2m" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_30" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_60" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="332.272789" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2n" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_10" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_ytick_13" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_61" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="195.932285" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2o" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_21" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="198.079629" transform="rotate(-0 32.278563 198.079629)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2p">-10</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_14" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_62" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="179.721012" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2q" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_22" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="181.868356" transform="rotate(-0 32.278563 181.868356)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2r">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_15" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_63" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="163.509739" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2s" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_23" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="165.657083" transform="rotate(-0 32.278563 165.657083)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2t">10</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_24" stroke-linejoin="round" stroke-linecap="butt">
+     
+     <g transform="translate(13.064188 199.216012) rotate(-90)" stroke-linejoin="round" stroke-linecap="butt">
+      <text stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2u">
+       <tspan x="0 4.668945 8.168945 11.668945 13.61377 15.558594 17.889648 20.220703 24.11377 28.006836 29.95166 36.647239" y="-0.5995625000000011" font-family="&quot;Arial&quot;" font-size="7px" font-style="normal" font-weight="normal" stroke-linejoin="round" stroke-linecap="butt">Acc. (rad/s)</tspan>
+       <tspan x="33.573624" y="-5.478125" font-family="&quot;Arial&quot;" font-size="4.9px" font-style="normal" font-weight="normal" stroke-linejoin="round" stroke-linecap="butt">2</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_line2d_64" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 179.754351  L 46.508771 178.746518  L 50.301574 178.192983  L 53.620277 177.48216  L 56.938979 176.531351  L 64.998687 174.0691  L 67.36919 173.65069  L 69.739691 173.480897  L 72.110192 173.579958  L 74.480694 173.951316  L 76.851199 174.590059  L 79.2217 175.485814  L 81.592201 176.618886  L 84.436805 178.2374  L 94.392913 184.22859  L 96.763414 185.262982  L 99.133919 186.04674  L 101.504417 186.57253  L 103.874922 186.84266  L 106.24542 186.862922  L 108.615925 186.642422  L 110.98643 186.198551  L 113.83103 185.418259  L 117.623835 184.113622  L 124.26124 181.815694  L 128.52814 180.605373  L 134.217348 179.246532  L 139.432453 178.197675  L 142.277053 177.809614  L 144.647558 177.695561  L 146.543954 177.810068  L 148.440356 178.158959  L 150.336759 178.770398  L 152.233161 179.633675  L 155.077768 181.246479  L 158.396471 183.112242  L 160.292866 183.929328  L 162.189276 184.474166  L 164.085671 184.733319  L 165.982067 184.728622  L 167.878476 184.498296  L 170.248974 183.953375  L 172.619486 183.180334  L 175.464086 182.005621  L 178.308687 180.593951  L 181.627389 178.693451  L 189.687088 173.903018  L 192.0576 172.81421  L 194.428097 171.98226  L 196.798595 171.41853  L 199.169093 171.115865  L 201.539605 171.064519  L 203.910103 171.262332  L 206.280601 171.716335  L 208.651113 172.435582  L 211.02161 173.416773  L 213.392108 174.62858  L 217.184913 176.871157  L 222.400025 179.960179  L 225.718728 181.646017  L 228.563328 182.852995  L 231.407929 183.80892  L 233.778426 184.368898  L 235.674836 184.617694  L 237.571231 184.644591  L 239.467641 184.407931  L 241.364036 183.880864  L 243.260432 183.071002  L 245.630944 181.756164  L 249.897837 179.269288  L 251.794247 178.427128  L 253.690642 177.851064  L 255.587052 177.543956  L 257.483447 177.471787  L 259.853945 177.635089  L 262.698559 178.075775  L 266.965453 178.990384  L 272.654667 180.431286  L 276.92156 181.705643  L 281.188482 183.20237  L 288.29999 185.741655  L 291.144576 186.474559  L 293.515088 186.862545  L 295.885571 187.020153  L 298.256083 186.934462  L 300.626595 186.597847  L 302.997079 186.004526  L 305.367591 185.152878  L 307.738103 184.053605  L 310.582689 182.457056  L 315.323713 179.447207  L 319.116504 177.160914  L 321.961118 175.734445  L 324.331602 174.79951  L 326.702114 174.119989  L 329.072597 173.708937  L 331.443109 173.574338  L 331.917212 173.580834  L 331.917212 173.580834  " clip-path="url(#amwx33jzj_1_p5a0435f426)" fill="none" stroke-dasharray="1.4, 1.015" stroke-dashoffset="0px" stroke="rgb(0, 114, 178)" stroke-opacity="0.6" stroke-width="0.9333333333333332" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2v" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_65" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 169.867345  L 38.923165 170.148111  L 42.241868 170.724686  L 45.08647 171.447691  L 47.456972 172.266618  L 49.827474 173.348923  L 51.723876 174.446611  L 53.620277 175.772961  L 55.99078 177.746628  L 58.835382 180.472078  L 64.050487 185.553322  L 65.94689 187.097214  L 67.843289 188.352911  L 69.265592 189.077404  L 70.687892 189.602237  L 72.110192 189.920207  L 73.532496 190.026696  L 74.954796 189.918448  L 76.377096 189.593187  L 77.799396 189.050017  L 79.2217 188.290707  L 80.644 187.321558  L 82.540403 185.726576  L 84.436805 183.837737  L 87.281405 180.648644  L 91.548309 175.856675  L 93.444712 174.026664  L 95.341114 172.503398  L 96.763414 171.590025  L 98.185714 170.88257  L 99.608015 170.382131  L 101.030315 170.085395  L 102.452622 169.986852  L 103.874922 170.080244  L 105.297222 170.359466  L 106.719522 170.818519  L 108.615925 171.698591  L 110.512327 172.864733  L 112.40873 174.283002  L 114.779228 176.331136  L 123.787138 184.486896  L 126.157643 186.197163  L 128.52814 187.648992  L 130.898645 188.863133  L 133.269143 189.864196  L 135.639648 190.661731  L 138.010153 191.235676  L 139.906548 191.494144  L 141.802951 191.516388  L 143.225251 191.332534  L 144.647558 190.933069  L 146.069858 190.274575  L 147.492158 189.315016  L 148.914458 188.021587  L 150.336759 186.381005  L 151.759059 184.410285  L 153.655461 181.369754  L 158.870573 172.603628  L 160.292866 170.657952  L 161.715174 169.047497  L 163.137467 167.79113  L 164.559774 166.880864  L 165.982067 166.292558  L 167.404374 165.995393  L 168.826681 165.958931  L 170.248974 166.15722  L 171.671281 166.570588  L 173.093575 167.185673  L 174.515882 167.994276  L 176.412277 169.364693  L 178.308687 171.057524  L 180.205082 173.04785  L 182.575594 175.874837  L 189.687088 184.693263  L 191.583497 186.572073  L 193.479893 188.098038  L 194.9022 188.998388  L 196.324493 189.691257  L 197.7468 190.183626  L 199.169093 190.483551  L 200.5914 190.59743  L 202.013707 190.528204  L 203.436 190.274562  L 204.858308 189.831444  L 206.280601 189.191452  L 207.702908 188.347461  L 209.125215 187.295932  L 211.02161 185.578915  L 212.918006 183.539402  L 215.288518 180.658241  L 220.977718 173.553392  L 223.348216 171.046961  L 225.244626 169.364712  L 227.141021 167.995372  L 229.037431 166.950054  L 230.459724 166.386119  L 231.882031 166.021224  L 233.304324 165.871086  L 234.726631 165.958233  L 236.148938 166.311719  L 237.571231 166.964822  L 238.993539 167.950274  L 240.415832 169.292317  L 241.838139 170.996377  L 243.260432 173.037823  L 245.156841 176.171053  L 249.897837 184.350998  L 251.320144 186.395687  L 252.742451 188.104589  L 254.164744 189.45619  L 255.587052 190.461628  L 257.009345 191.153315  L 258.431652 191.574097  L 259.853945 191.768706  L 261.750354 191.746775  L 263.64675 191.475162  L 266.017262 190.868867  L 268.38776 190.023463  L 270.758258 188.960491  L 273.128769 187.672138  L 275.499253 186.137184  L 277.869765 184.341115  L 280.71438 181.866256  L 289.722268 173.625061  L 291.618678 172.307203  L 293.515088 171.259797  L 295.411469 170.508641  L 296.833776 170.149804  L 298.256083 169.972691  L 299.67839 169.983127  L 301.100698 170.187438  L 302.522977 170.591992  L 303.945284 171.201961  L 305.367591 172.019327  L 307.264 173.424437  L 309.160382 175.159156  L 311.530894 177.690015  L 318.642401 185.62227  L 320.538811 187.27796  L 322.435192 188.588223  L 323.857499 189.324102  L 325.279807 189.841296  L 326.702114 190.137936  L 328.124421 190.214409  L 329.5467 190.072271  L 330.969007 189.713949  L 331.917212 189.356873  L 331.917212 189.356873  " clip-path="url(#amwx33jzj_1_p5a0435f426)" fill="none" stroke-dasharray="1.4, 1.015" stroke-dashoffset="0px" stroke="rgb(178, 24, 43)" stroke-opacity="0.6" stroke-width="0.9333333333333332" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_2w" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_15" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 195.932285  L 36.078563 163.509739  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_2x" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_16" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 195.932285  L 332.272789 195.932285  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_2y" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_66" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 179.319624  L 36.552663 179.662692  L 42.241868 179.144702  L 48.405173 178.433906  L 51.723876 177.863464  L 55.042579 177.063639  L 58.835382 175.896068  L 64.050487 174.261001  L 66.420988 173.72815  L 68.79149 173.430351  L 71.161991 173.400727  L 73.532496 173.647786  L 75.902997 174.168807  L 78.273499 174.956862  L 80.644 175.999413  L 83.014502 177.271175  L 86.333204 179.320356  L 92.49651 183.189368  L 95.341114 184.654585  L 97.711612 185.619705  L 100.082117 186.328249  L 102.452622 186.775771  L 104.82312 186.965771  L 107.193625 186.904638  L 109.564122 186.602199  L 111.934627 186.076357  L 114.779228 185.198014  L 119.52023 183.420075  L 123.787138 181.903977  L 127.579943 180.782415  L 132.795048 179.496538  L 138.958351 178.168951  L 142.277053 177.651442  L 144.647558 177.491332  L 146.543954 177.565799  L 148.440356 177.881081  L 150.336759 178.481741  L 152.233161 179.374152  L 154.603666 180.788939  L 158.396471 183.094093  L 160.292866 183.995882  L 162.189276 184.619153  L 163.611569 184.885849  L 165.507979 184.983877  L 167.404374 184.823039  L 169.30077 184.450321  L 171.671281 183.750467  L 174.515882 182.641558  L 177.360482 181.285075  L 180.679185 179.422022  L 184.946092 176.722275  L 189.212985 174.08483  L 191.583497 172.853613  L 193.953995 171.885543  L 196.324493 171.205011  L 198.695005 170.802506  L 201.065503 170.659763  L 203.436 170.766624  L 205.806512 171.127552  L 207.702908 171.622365  L 210.073406 172.501083  L 212.443918 173.649694  L 215.288518 175.300643  L 225.244626 181.378022  L 228.089226 182.730952  L 230.933826 183.83377  L 233.304324 184.530542  L 235.200734 184.903533  L 237.097129 185.06572  L 238.993539 184.96487  L 240.415832 184.687419  L 241.838139 184.22408  L 243.734534 183.327197  L 245.630944 182.17097  L 250.846042 178.766176  L 252.742451 177.889958  L 254.164744 177.459867  L 256.061154 177.158479  L 257.957549 177.116638  L 260.328047 177.332405  L 263.172648 177.836634  L 267.913657 178.938297  L 274.551077 180.705726  L 278.343868 181.923848  L 282.136658 183.35427  L 288.774064 185.953253  L 291.618678 186.77454  L 293.98919 187.223502  L 296.359674 187.428402  L 298.730186 187.374258  L 301.100698 187.052063  L 303.471181 186.453888  L 305.841693 185.573705  L 308.212205 184.415619  L 310.582689 183.006393  L 313.901406 180.734928  L 319.116504 177.133063  L 321.487016 175.756393  L 323.857499 174.632535  L 326.228011 173.783904  L 328.598523 173.220705  L 330.494905 172.981462  L 331.917212 172.928507  L 331.917212 172.928507  " clip-path="url(#amwx33jzj_1_p5a0435f426)" fill="none" stroke="rgb(0, 114, 178)" stroke-width="1.1333333333333333" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_2z" data-fixed-stroke="0.85" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.85px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_67" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 170.763425  L 36.552663 169.930184  L 38.449065 170.099777  L 41.767767 170.635458  L 45.08647 171.418226  L 47.456972 172.226661  L 49.827474 173.29565  L 51.723876 174.377778  L 53.620277 175.683265  L 55.99078 177.624493  L 58.835382 180.315248  L 64.524586 185.867368  L 66.420988 187.397003  L 68.317391 188.622957  L 69.739691 189.315435  L 71.161991 189.801717  L 72.584295 190.076091  L 74.006595 190.134854  L 75.428895 189.975011  L 76.851199 189.593921  L 78.273499 188.990161  L 79.695799 188.165121  L 81.118103 187.125452  L 83.014502 185.43658  L 85.385006 182.921799  L 92.970609 174.414437  L 94.867012 172.758046  L 96.763414 171.440145  L 98.185714 170.691035  L 99.608015 170.150812  L 101.030315 169.817334  L 102.452622 169.685695  L 103.874922 169.749899  L 105.297222 170.004049  L 106.719522 170.442416  L 108.615925 171.303236  L 110.512327 172.463636  L 112.40873 173.897445  L 114.779228 176.007882  L 119.046135 180.24537  L 121.890735 182.943551  L 124.26124 184.924753  L 126.631738 186.6255  L 129.002243 188.068089  L 131.372741 189.283751  L 134.217348 190.436664  L 136.587846 191.175793  L 138.958351 191.684869  L 140.854753 191.877895  L 142.751156 191.812755  L 144.173456 191.542152  L 145.595756 191.031922  L 147.018056 190.233195  L 148.440356 189.098407  L 149.862656 187.58978  L 151.284963 185.694552  L 152.707263 183.44736  L 155.077768 179.203619  L 158.396471 173.29481  L 160.292866 170.434032  L 161.715174 168.676923  L 163.137467 167.292579  L 164.559774 166.281889  L 165.982067 165.62264  L 167.404374 165.280746  L 168.826681 165.219941  L 170.248974 165.407966  L 171.671281 165.819777  L 173.093575 166.438189  L 174.515882 167.252984  L 176.412277 168.636023  L 178.308687 170.349963  L 180.205082 172.376279  L 182.575594 175.279448  L 190.635292 185.688293  L 192.531688 187.569774  L 193.953995 188.722458  L 195.376302 189.646532  L 196.798595 190.348175  L 198.220902 190.839144  L 199.643195 191.131449  L 201.065503 191.233578  L 202.487796 191.148098  L 203.910103 190.870043  L 205.33241 190.390438  L 206.754703 189.710106  L 208.17701 188.814418  L 209.599303 187.693488  L 211.495713 185.859569  L 213.392108 183.688465  L 216.236709 180.000878  L 221.451821 173.085639  L 223.348216 170.904998  L 225.244626 169.029974  L 227.141021 167.490143  L 229.037431 166.293608  L 230.459724 165.623949  L 231.882031 165.155616  L 233.304324 164.901263  L 234.726631 164.882239  L 236.148938 165.129322  L 237.571231 165.681463  L 238.993539 166.581527  L 240.415832 167.867626  L 241.838139 169.560298  L 243.260432 171.648174  L 245.156841 174.951975  L 248.001442 180.556702  L 250.371939 184.977798  L 251.794247 187.210396  L 253.21654 189.002676  L 254.638847 190.397125  L 256.061154 191.400891  L 257.483447 192.062166  L 258.905754 192.435875  L 260.328047 192.575606  L 262.224457 192.478849  L 264.120852 192.138845  L 266.491364 191.463331  L 268.861862 190.569549  L 271.706462 189.234961  L 274.076974 187.886747  L 276.447458 186.293602  L 278.81797 184.403292  L 281.188482 182.199345  L 284.50717 178.755712  L 288.29999 174.863178  L 290.670473 172.762886  L 292.566883 171.366256  L 294.463292 170.263282  L 296.359674 169.479052  L 297.781981 169.110835  L 299.204288 168.938453  L 300.626595 168.96902  L 302.048874 169.210607  L 303.471181 169.67174  L 304.893488 170.36011  L 306.315796 171.280153  L 307.738103 172.430235  L 309.634484 174.301552  L 311.530894 176.503712  L 314.375508 180.195874  L 317.694197 184.484891  L 319.590606 186.626371  L 321.487016 188.407284  L 322.909295 189.473516  L 324.331602 190.298452  L 325.753909 190.880722  L 327.176216 191.2227  L 328.598523 191.327762  L 330.020802 191.19875  L 331.443109 190.837319  L 331.917212 190.665361  L 331.917212 190.665361  " clip-path="url(#amwx33jzj_1_p5a0435f426)" fill="none" stroke="rgb(178, 24, 43)" stroke-width="1.1333333333333333" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_30" data-fixed-stroke="0.85" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.85px * var(--gourgen-zoom, 1));" />
+   </g>
+  </g>
+  <g id="amwx33jzj_1_axes_6" stroke-linejoin="round" stroke-linecap="butt">
+   <g id="amwx33jzj_1_patch_17" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 217.169053  L 332.272789 217.169053  L 332.272789 203.551583  L 36.078563 203.551583  L 36.078563 217.169053  z " fill="none" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_31" />
+   </g>
+   <g id="amwx33jzj_1_line2d_68" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 210.360318  L 332.272789 210.360318  " clip-path="url(#amwx33jzj_1_pc5bd03df99)" fill="none" stroke-dasharray="0.63, 0.63" stroke-dashoffset="0px" stroke="rgb(138, 138, 138)" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_32" data-fixed-stroke="0.45" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.45px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_11" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_xtick_31" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_69" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="36.078563" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_33" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_25" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="36.078563" y="225.26374" transform="rotate(-0 36.078563 225.26374)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_34">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_32" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_70" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="95.317408" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_35" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_26" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="95.317408" y="225.26374" transform="rotate(-0 95.317408 225.26374)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_36">1</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_33" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_71" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="154.556253" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_37" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_27" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="154.556253" y="225.26374" transform="rotate(-0 154.556253 225.26374)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_38">2</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_34" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_72" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="213.795098" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_39" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_28" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="213.795098" y="225.26374" transform="rotate(-0 213.795098 225.26374)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3a">3</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_35" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_73" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="273.033943" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3b" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_29" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="273.033943" y="225.26374" transform="rotate(-0 273.033943 225.26374)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3c">4</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_xtick_36" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_74" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_md12c85e635" x="332.272789" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3d" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_30" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="332.272789" y="225.26374" transform="rotate(-0 332.272789 225.26374)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3e">5</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_31" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="184.175676" y="235.552021" transform="rotate(-0 184.175676 235.552021)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="7px" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3f">Time (s)</text>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_matplotlib.axis_12" stroke-linejoin="round" stroke-linecap="butt">
+    <g id="amwx33jzj_1_ytick_16" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_75" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="217.169053" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3g" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_32" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="219.316396" transform="rotate(-0 32.278563 219.316396)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3h">-1</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_17" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_76" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="210.360318" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3i" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_33" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="212.507662" transform="rotate(-0 32.278563 212.507662)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3j">0</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_ytick_18" stroke-linejoin="round" stroke-linecap="butt">
+     <g id="amwx33jzj_1_line2d_77" stroke-linejoin="round" stroke-linecap="butt">
+      <g stroke-linejoin="round" stroke-linecap="butt">
+       <use xlink:href="#amwx33jzj_1_m04c410f19b" x="36.078563" y="203.551583" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3k" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+      </g>
+     </g>
+     <g id="amwx33jzj_1_text_34" stroke-linejoin="round" stroke-linecap="butt">
+      <text x="32.278563" y="205.698927" transform="rotate(-0 32.278563 205.698927)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="end" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3l">1</text>
+     </g>
+    </g>
+    <g id="amwx33jzj_1_text_35" stroke-linejoin="round" stroke-linecap="butt">
+     <text x="13.411688" y="210.360318" transform="rotate(-90 13.411688 210.360318)" fill="rgb(85, 85, 85)" font-family="&quot;Arial&quot;, &quot;Helvetica&quot;, &quot;DejaVu Sans&quot;, sans-serif" font-size="6.560854695082997" font-style="normal" font-weight="normal" text-anchor="middle" stroke-linejoin="round" stroke-linecap="butt" data-object-id="amwx33jzl_3m">Error</text>
+    </g>
+   </g>
+   <g id="amwx33jzj_1_patch_18" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 217.169053  L 36.078563 203.551583  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_3n" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_patch_19" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 217.169053  L 332.272789 217.169053  " fill="none" stroke="rgb(0, 0, 0)" stroke-width="0.6666666666666666" stroke-linejoin="miter" stroke-linecap="square" data-object-id="amwx33jzl_3o" data-fixed-stroke="0.5" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.5px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_78" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 208.534468  L 36.552663 210.146792  L 38.449065 210.180152  L 57.41308 210.262673  L 62.154085 210.276754  L 70.687892 209.926694  L 78.747598 209.767048  L 84.436805 209.864773  L 98.659817 210.460471  L 107.667727 210.798666  L 112.882825 210.806414  L 116.67563 210.582784  L 123.313035 210.121747  L 128.52814 210.054859  L 134.69145 210.03047  L 140.854753 209.792207  L 147.018056 209.294437  L 149.862656 209.145675  L 151.759059 209.222608  L 154.129564 209.54405  L 165.033876 211.299656  L 167.878476 211.408682  L 172.619486 211.326957  L 182.101492 210.955224  L 185.894283 210.591793  L 190.16119 209.93206  L 194.9022 209.229445  L 199.643195 208.803672  L 208.17701 208.280214  L 211.969815 208.36064  L 216.236709 208.692309  L 219.555411 209.155573  L 237.571231 212.135409  L 240.415832 212.486127  L 242.312241 212.542671  L 244.208637 212.387111  L 246.105046 211.972115  L 247.053237 211.728074  L 253.690642 209.232801  L 255.587052 208.945443  L 257.957549 208.814591  L 261.276252 208.881096  L 271.706462 209.258459  L 280.240277 209.34452  L 283.084863 209.629651  L 286.877682 210.288908  L 296.833776 212.137194  L 301.100698 212.679532  L 304.893488 212.947943  L 307.738103 212.943352  L 310.108587 212.735945  L 312.479098 212.298128  L 315.323713 211.49177  L 321.961118 209.419219  L 325.753909 208.558014  L 330.020802 207.847437  L 331.917212 207.620548  L 331.917212 207.620548  " clip-path="url(#amwx33jzj_1_pc5bd03df99)" fill="none" stroke="rgb(0, 114, 178)" stroke-width="0.9333333333333332" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_3p" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+   <g id="amwx33jzj_1_line2d_79" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M 36.078563 214.123853  L 36.552663 210.492587  L 37.500864 210.415972  L 44.13827 210.302388  L 46.508771 210.209008  L 53.620277 209.983595  L 60.731784 209.686269  L 63.576386 209.859992  L 75.428895 210.951629  L 79.695799 211.093754  L 82.0663 211.051246  L 82.540403 211.292157  L 83.014502 211.021771  L 98.185714 209.555871  L 103.874922 208.972869  L 108.615925 208.699828  L 111.934627 208.714074  L 114.305132 208.932735  L 117.149732 209.457951  L 121.890735 210.396075  L 125.209438 210.754391  L 134.217348 211.320907  L 139.432453 211.638215  L 143.225251 212.098036  L 149.388561 212.97504  L 150.810861 212.920054  L 152.233161 212.638582  L 154.129564 211.981323  L 159.818764 209.632473  L 162.663364 208.433865  L 164.559774 207.844623  L 166.456169 207.47289  L 168.826681 207.256559  L 172.145384 207.209826  L 177.834584 207.361669  L 181.153287 207.647831  L 183.997887 208.139837  L 186.368385 208.78235  L 189.212985 209.83647  L 193.479893 211.47597  L 195.85039 212.131194  L 198.695005 212.685571  L 203.436 213.343152  L 207.702908 213.67998  L 210.073406 213.675035  L 212.443918 213.448665  L 215.288518 212.927878  L 217.659016 212.240661  L 220.029514 211.28839  L 226.666919 208.408817  L 230.459724 207.159204  L 239.467641 204.516331  L 240.889934 204.336804  L 242.312241 204.364482  L 243.734534 204.650566  L 245.156841 205.240188  L 246.105046 205.826516  L 248.475544 208.061895  L 250.846042 210.429089  L 251.794247 211.225208  L 254.638847 212.748436  L 256.061154 213.198822  L 257.957549 213.530549  L 260.328047 213.657299  L 264.120852 213.566805  L 269.335964 213.479824  L 273.128769 213.643689  L 278.81797 213.9377  L 280.71438 213.703983  L 282.610761 213.21745  L 284.981273 212.304342  L 289.722268 210.088138  L 295.411469 207.510499  L 298.730186 206.238874  L 301.5748 205.347034  L 303.945284 204.789745  L 305.841693 204.523224  L 307.738103 204.484918  L 309.160382 204.650804  L 310.582689 205.015302  L 312.004996 205.595546  L 313.427303 206.386406  L 315.323713 207.701631  L 320.538811 211.570714  L 322.909295 212.947339  L 325.279807 214.02358  L 327.650319 214.856734  L 330.494905 215.597066  L 331.917212 215.855965  L 331.917212 215.855965  " clip-path="url(#amwx33jzj_1_pc5bd03df99)" fill="none" stroke="rgb(178, 24, 43)" stroke-width="0.9333333333333332" stroke-linecap="square" stroke-linejoin="round" data-object-id="amwx33jzl_3q" data-fixed-stroke="0.7" vector-effect="non-scaling-stroke" style="stroke-width: calc(0.7px * var(--gourgen-zoom, 1));" />
+   </g>
+  </g>
+ </g>
+ <defs stroke-linejoin="round" stroke-linecap="butt">
+  <clipPath id="amwx33jzj_1_p302ea0207f" stroke-linejoin="round" stroke-linecap="butt">
+   <rect x="36.078563" y="11.448" width="296.194226" height="32.422546" stroke-linejoin="round" stroke-linecap="butt" />
+  </clipPath>
+  <clipPath id="amwx33jzj_1_p05353426ef" stroke-linejoin="round" stroke-linecap="butt">
+   <rect x="36.078563" y="51.489844" width="296.194226" height="13.617469" stroke-linejoin="round" stroke-linecap="butt" />
+  </clipPath>
+  <clipPath id="amwx33jzj_1_p81aa1a8d54" stroke-linejoin="round" stroke-linecap="butt">
+   <rect x="36.078563" y="87.47887" width="296.194226" height="32.422546" stroke-linejoin="round" stroke-linecap="butt" />
+  </clipPath>
+  <clipPath id="amwx33jzj_1_p33a5d7aea6" stroke-linejoin="round" stroke-linecap="butt">
+   <rect x="36.078563" y="127.520714" width="296.194226" height="13.617469" stroke-linejoin="round" stroke-linecap="butt" />
+  </clipPath>
+  <clipPath id="amwx33jzj_1_p5a0435f426" stroke-linejoin="round" stroke-linecap="butt">
+   <rect x="36.078563" y="163.509739" width="296.194226" height="32.422546" stroke-linejoin="round" stroke-linecap="butt" />
+  </clipPath>
+  <clipPath id="amwx33jzj_1_pc5bd03df99" stroke-linejoin="round" stroke-linecap="butt">
+   <rect x="36.078563" y="203.551583" width="296.194226" height="13.617469" stroke-linejoin="round" stroke-linecap="butt" />
+  </clipPath>
+ </defs>
+</svg>

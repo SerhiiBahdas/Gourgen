@@ -116,6 +116,28 @@ export function setWorldMatrix(element,world,root){
   const parent=element.parentElement===root?[1,0,0,1,0,0]:relativeMatrix(element.parentElement,root);
   element.setAttribute('transform',matrixString(multiply(inverse(parent),world)));
 }
+// Imported artwork keeps each clipping region or mask on an unnamed wrapper
+// group. A region is defined in its wrapper's coordinates, so it stays with the
+// artwork only when the wrapper is what moves. Each element maps to the
+// outermost such wrapper whose whole content is being transformed with it.
+export function transformTargets(elements,root){
+  const moving=new Set(elements),covered=new Map(),targets=new Set();
+  const moves=(element,wrapper)=>{for(let node=element;node&&node!==wrapper;node=node.parentElement)if(moving.has(node))return true;return false;};
+  const whole=wrapper=>{
+    if(!covered.has(wrapper))covered.set(wrapper,[...wrapper.querySelectorAll('[data-object-id]')]
+      .every(object=>object.closest('defs,clipPath,mask,marker,pattern,symbol')||moves(object,wrapper)));
+    return covered.get(wrapper);
+  };
+  for(const element of elements){
+    let target=element;
+    for(let wrapper=element.parentElement;wrapper&&wrapper!==root&&wrapper.localName==='g'&&!wrapper.hasAttribute('data-object-id');wrapper=wrapper.parentElement){
+      if(!whole(wrapper))break;
+      if(wrapper.hasAttribute('clip-path')||wrapper.hasAttribute('mask'))target=wrapper;
+    }
+    targets.add(target);
+  }
+  return [...targets];
+}
 export function effectiveAppearance(el,root){
   const style=getComputedStyle(el),m=relativeMatrix(el,root);
   const sx=Math.hypot(m[0],m[1]),sy=Math.hypot(m[2],m[3]);
@@ -161,6 +183,12 @@ export function reflowText(el){
   for(const n of [el,...el.querySelectorAll('tspan')]){
     for(const key of ['x','y'])if(n.hasAttribute(key)){const v=n.getAttribute(key).trim().split(/[ ,]+/)[0];n.setAttribute(key,v);}
     n.removeAttribute('textLength');n.removeAttribute('lengthAdjust');
+  }
+  // A PDF can hold one line as runs in two subsets of a font. Each run keeps its
+  // own start, so the later run follows the new width of the one before it.
+  for(const run of el.querySelectorAll('tspan[data-continues-run]')){
+    const before=run.previousElementSibling,start=parseFloat(before?.getAttribute('x'));
+    if(before?.localName==='tspan'&&Number.isFinite(start))run.setAttribute('x',start+before.getComputedTextLength());
   }
 }
 export class DOMHistory extends CommandHistory{

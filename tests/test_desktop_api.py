@@ -79,5 +79,41 @@ class DesktopAPITests(unittest.TestCase):
                 api.save_file(path.name, content)
             self.assertEqual(path.read_bytes(), b'saved')
 
+    def saved_as(self,folder,offered,typed,content=b'data',replace=None):
+        """Save through a sheet in which the user typed a name of their own."""
+        class Window:
+            def create_file_dialog(self,*args,**kwargs):return [str(Path(folder)/typed)]
+        api=DesktopAPI();api._window=Window()
+        with patch.object(DesktopAPI,'_confirm_replace',return_value=replace) as asked:
+            result=api.save_file(offered,base64.b64encode(content).decode())
+        return result,asked
+
+    def test_name_typed_without_its_ending_gets_the_ending(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for offered,typed,written in [('Untitled poster.gourgen','Figure 2','Figure 2.gourgen'),('plot.pdf','final','final.pdf'),
+                    ('plot.svg','final.v2','final.v2.svg'),('plot.png','panel.','panel.png'),('plot.tiff','scan','scan.tiff')]:
+                with self.subTest(typed=typed):
+                    result,asked=self.saved_as(folder,offered,typed)
+                    self.assertEqual(result,{'saved':True,'name':written})
+                    self.assertEqual((Path(folder)/written).read_bytes(),b'data')
+                    self.assertFalse((Path(folder)/typed).exists());asked.assert_not_called()
+
+    def test_name_typed_with_an_accepted_ending_is_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for offered,typed in [('poster.gourgen','poster.GOURGEN'),('poster.gourgen','backup.json'),('plot.tiff','scan.tif'),('plot.pdf','Final.PDF')]:
+                with self.subTest(typed=typed):
+                    result,asked=self.saved_as(folder,offered,typed)
+                    self.assertEqual(result,{'saved':True,'name':typed});asked.assert_not_called()
+
+    def test_added_ending_never_replaces_a_file_without_asking(self):
+        with tempfile.TemporaryDirectory() as folder:
+            existing=Path(folder)/'Figure 2.gourgen';existing.write_bytes(b'earlier work')
+            # The sheet checked "Figure 2", which does not exist, so it asked nothing.
+            result,asked=self.saved_as(folder,'Untitled poster.gourgen','Figure 2',replace=False)
+            self.assertEqual(result,{'cancelled':True});asked.assert_called_once_with(existing)
+            self.assertEqual(existing.read_bytes(),b'earlier work');self.assertFalse((Path(folder)/'Figure 2').exists())
+            result,asked=self.saved_as(folder,'Untitled poster.gourgen','Figure 2',content=b'new work',replace=True)
+            self.assertEqual(result,{'saved':True,'name':'Figure 2.gourgen'});self.assertEqual(existing.read_bytes(),b'new work')
+
     def test_close_completion_requires_an_active_close_request(self):
         with self.assertRaises(ValueError):DesktopAPI().complete_close()
