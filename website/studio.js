@@ -88,3 +88,30 @@ for (const fruit of orchard.querySelectorAll('button')) {
   });
   fruit.addEventListener('click', bloom);
 }
+
+// A cover with one quiet play button; the browser's own controls appear once a lesson starts.
+const playWord = document.documentElement.lang === 'uk' ? 'Відтворити' : 'Play';
+for (const video of document.querySelectorAll('.lesson-grid video')) {
+  const frame = document.createElement('div');
+  frame.className = 'player';
+  video.before(frame);
+  const start = document.createElement('button');
+  start.type = 'button';
+  start.className = 'play';
+  start.setAttribute('aria-label', `${playWord}: ${video.getAttribute('aria-label')}`);
+  const length = video.closest('article').querySelector('summary span');
+  const badge = document.createElement('span');
+  badge.textContent = length ? length.textContent : playWord;
+  start.append(badge);
+  frame.append(video, start);
+  video.controls = false;
+  const reveal = () => {
+    video.controls = true;
+    start.remove();
+  };
+  start.addEventListener('click', () => {
+    reveal();
+    video.play().catch(() => video.focus());
+  });
+  video.addEventListener('play', reveal, {once: true});
+}
