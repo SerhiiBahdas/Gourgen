@@ -1,0 +1,49 @@
+# Publishes website/ to GitHub Pages.
+# Videos, captions, practice files and the Mac app are not kept in git:
+# they are assets of the release named below and are fetched at deploy time.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ["website/**", ".github/workflows/pages.yml"]
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  MEDIA_RELEASE: v0.1.0
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch media from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p website/local-media
+          gh release download "$MEDIA_RELEASE" --repo "$GITHUB_REPOSITORY" --dir website/local-media \
+            --pattern "*.mp4" --pattern "*.vtt" --pattern "*-practice.zip" \
+            --pattern "*-preview.zip" --pattern "SHA256SUMS.txt"
+          rm -f website/preview.mjs website/.gitignore
+          ls -l website/local-media
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - id: deployment
+        uses: actions/deploy-pages@v4
