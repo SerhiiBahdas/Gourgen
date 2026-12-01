@@ -1,6 +1,8 @@
 # Publishes website/ to GitHub Pages.
-# Videos, captions, practice files and the Mac app are not kept in git:
-# they are assets of the release named below and are fetched at deploy time.
+# Videos, captions and practice files are not kept in git: they are assets of
+# the release named below and are fetched at deploy time. The Mac app is NOT
+# fetched: the site links straight to the release file, so that GitHub's
+# download count for it means downloads by people, not by deploys.
 name: Website
 
 on:
@@ -52,7 +54,7 @@ jobs:
           mkdir -p website/local-media
           gh release download "$MEDIA_RELEASE" --repo "$GITHUB_REPOSITORY" --dir website/local-media \
             --pattern "*.mp4" --pattern "*.vtt" --pattern "*-practice.zip" \
-            --pattern "*-preview.zip" --pattern "SHA256SUMS.txt"
+            --pattern "SHA256SUMS.txt"
           rm -f website/preview.mjs website/.gitignore
           ls -l website/local-media
       - uses: actions/configure-pages@v5
