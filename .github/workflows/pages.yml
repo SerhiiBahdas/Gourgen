@@ -30,7 +30,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Always publish the default branch, also when a release event starts the run.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      # Browsers keep style.css and studio.js for a while. Naming them by their
+      # contents makes every page load the styles and script it was written for.
+      - name: Stamp the stylesheet and script addresses
+        run: |
+          v=$(cat website/style.css website/studio.js | sha256sum | cut -c1-10)
+          sed -i -E "s#(href=\"/?style\.css|src=\"studio\.js)\"#\1?v=$v\"#" website/index.html website/uk.html website/404.html
+          grep -q "style.css?v=$v" website/index.html
+          grep -q "studio.js?v=$v" website/index.html
+          grep -q "style.css?v=$v" website/uk.html
+          grep -q "studio.js?v=$v" website/uk.html
+          grep -q "style.css?v=$v" website/404.html
       - name: Fetch media from the release
         env:
           GH_TOKEN: ${{ github.token }}
