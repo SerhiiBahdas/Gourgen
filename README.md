@@ -6,11 +6,11 @@ Gourgen is a free, open-source Mac editor for scientific figures and posters. As
 
 The packaged build targets **Apple silicon Macs running macOS 27 or later**. To check your Mac, choose **Apple menu → About This Mac** and look for an Apple chip and the macOS version.
 
-1. Open **Releases** in this repository and download the macOS arm64 ZIP from the latest signed release.
+1. Download the Mac preview from [gourgen.app](https://gourgen.app/#download), or the macOS arm64 ZIP from [Releases](https://github.com/SerhiiBahdas/Gourgen/releases).
 2. Double-click the ZIP in Finder and drag **Gourgen.app** into **Applications**.
 3. Open **Gourgen** from Applications or Spotlight. The app includes the runtime and conversion libraries.
 
-The first public installer is pending Developer ID signing and Apple notarization. For a local build now, use [Build from source](#build-from-source). Each binary release includes a matching source archive and SHA-256 checksums.
+The preview is not notarized by Apple, so macOS blocks it the first time you open it. Open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway**. You only need to do this once. To build the app yourself, use [Build from source](#build-from-source). Each binary release includes a matching source archive and SHA-256 checksums.
 
 ## Make a figure or poster
 
@@ -23,10 +23,14 @@ Gourgen processes documents on your Mac. It keeps a local recovery draft while y
 
 ## Tutorials
 
-| Video | What you can try | Watch |
+Each lesson on [gourgen.app](https://gourgen.app/#tutorials) has a video with captions, chapters, and practice files to follow along. The site is also available [in Ukrainian](https://gourgen.app/uk.html).
+
+| Lesson | What you do | Watch |
 | --- | --- | --- |
-| Editing figures with Gourgen | Assemble four notebook plots, fix their labels and replace one plot after layout. | Coming soon |
-| Making posters with Gourgen | Build a conference poster from paper figures and check the PDF at print size. | Coming soon |
+| Starting with Gourgen | Open a plot from a notebook and clean it up: fonts, colors, line weights, the legend and the axes. Save the project and export a PDF. | [7:24](https://gourgen.app/#figures-1-lesson) |
+| Figure size and font size for journals | Bring the figure to one journal column, 89 mm wide, and make the labels and lines work at that size. | [6:23](https://gourgen.app/#figures-2-lesson) |
+| How to start a scientific poster | Set up a 63 × 42 inch board: margins, three columns, a title strip and section headings, all placed by number. | [5:51](https://gourgen.app/#posters-1-lesson) |
+| Paper figures on a poster, and final checks | Place a paper figure, scale it to a column and crop it to the panels you need. Run the final checks and export a PDF for the printer. | [3:57](https://gourgen.app/#posters-2-lesson) |
 
 ## Build from source
 
