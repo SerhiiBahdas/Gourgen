@@ -58,7 +58,7 @@ h3{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.18;letter-spacing:-.022em}.t
 .lesson-group{margin:2.4rem 0 1rem;font-size:.8rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.rule-head+.lesson-group,.audio-language+.lesson-group{margin-top:0}.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,4vw,3.5rem)}.lesson-grid article{display:flex;flex-direction:column;min-width:0}.lesson-grid p{margin:.55rem 0 1.1rem}
 video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;margin-top:auto;background:#f3f3f2}
 .player{position:relative;margin-top:auto}.player video{margin-top:0}
-.play{position:absolute;inset:0;display:flex;align-items:flex-end;padding:.8rem;border-radius:8px}
+.play{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;padding:.8rem;border-radius:8px}
 .play span{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .85rem .42rem .7rem;border-radius:99px;background:#2a1f25e0;color:#fff;font-size:.88rem;font-weight:590;font-variant-numeric:tabular-nums;transition:background .15s}
 .play span::before{content:"";width:.62rem;height:.72rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .play:hover span,.play:focus-visible span{background:var(--ruby)}

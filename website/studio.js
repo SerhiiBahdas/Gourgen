@@ -90,8 +90,10 @@ for (const fruit of orchard.querySelectorAll('button')) {
 }
 
 // A cover with one quiet play button; the browser's own controls appear once a lesson starts.
+// Only with a mouse or trackpad: phones and tablets keep their own player, which starts on a tap.
 const playWord = document.documentElement.lang === 'uk' ? 'Відтворити' : 'Play';
-for (const video of document.querySelectorAll('.lesson-grid video')) {
+const coverPlay = matchMedia('(hover: hover) and (pointer: fine)').matches;
+for (const video of coverPlay ? document.querySelectorAll('.lesson-grid video') : []) {
   const frame = document.createElement('div');
   frame.className = 'player';
   video.before(frame);
